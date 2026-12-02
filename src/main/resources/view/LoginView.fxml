@@ -101,8 +101,8 @@
                 <!-- Action Buttons -->
                 <HBox spacing="12.0">
                     <children>
-                        <Button fx:id="btnClear" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#btnClearHandle" prefHeight="42.0" style="-fx-background-color: #f1f5f9; -fx-text-fill: #334155; -fx-font-weight: bold; -fx-font-size: 13px; -fx-border-color: #cbd5e1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-cursor: hand;" text="Clear / Reset" HBox.hgrow="ALWAYS" />
-                        <Button fx:id="btnLogin" defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#btnHandleLogin" prefHeight="42.0" style="-fx-background-color: #2563eb; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8px; -fx-cursor: hand;" text="Login" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnClear" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#btnClearHandleOnAction" prefHeight="42.0" style="-fx-background-color: #f1f5f9; -fx-text-fill: #334155; -fx-font-weight: bold; -fx-font-size: 13px; -fx-border-color: #cbd5e1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-cursor: hand;" text="Clear / Reset" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnLogin" defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#btnHandleLoginOnAction" prefHeight="42.0" style="-fx-background-color: #2563eb; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8px; -fx-cursor: hand;" text="Login" HBox.hgrow="ALWAYS" />
                     </children>
                     <VBox.margin>
                         <Insets top="4.0" />

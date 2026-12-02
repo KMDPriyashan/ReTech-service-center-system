@@ -1,8 +1,7 @@
 package db;
 
-import Model.Entity.BookEntity;
-import Model.Entity.MemberEntity;
-import Model.Entity.issuBookEntity;
+import entity.UserEntity;
+
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -17,9 +16,7 @@ public class HibernateUtil {
                     .setProperty("hibernate.connection.username", "root")
                     .setProperty("hibernate.connection.password", "")
                     .setProperty("hibernate.hbm2ddl.auto", "update")
-                    .addAnnotatedClass(BookEntity.class)
-                    .addAnnotatedClass(MemberEntity.class)
-                    .addAnnotatedClass(issuBookEntity.class);
+                    .addAnnotatedClass(UserEntity.class);
 
             sessionFactory = configuration.buildSessionFactory();
 

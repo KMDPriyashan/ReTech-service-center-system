@@ -14,8 +14,8 @@ public class UserEntity {
     @Column(name = "username", nullable = false, unique = true, length = 50)
     private String username;
 
-    @Column(name = "password_hash", nullable = false)
-    private String passwordHash;
+    @Column(name = "password", nullable = false)
+    private String password;
 
     @Column(name = "full_name", nullable = false, length = 100)
     private String fullName;
@@ -24,13 +24,13 @@ public class UserEntity {
     private String role;
 
     @Column(name = "is_active", nullable = false)
-    private boolean active = true;
+    private boolean active;
 
     public UserEntity() {}
 
-    public UserEntity(String username, String passwordHash, String fullName, String role) {
+    public UserEntity(String username, String password, String fullName, String role) {
         this.username = username;
-        this.passwordHash = passwordHash;
+        this.password = password;
         this.fullName = fullName;
         this.role = role;
         this.active = true;
@@ -43,8 +43,8 @@ public class UserEntity {
     public String getUsername() { return username; }
     public void setUsername(String username) { this.username = username; }
 
-    public String getPasswordHash() { return passwordHash; }
-    public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
+    public String getpassword() { return password; }
+    public void setpassword(String password) { this.password = password; }
 
     public String getFullName() { return fullName; }
     public void setFullName(String fullName) { this.fullName = fullName; }
