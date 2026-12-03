@@ -137,12 +137,7 @@
                                         </VBox>
 
                                         <!-- Confirm Password -->
-                                        <VBox spacing="4.0">
-                                            <children>
-                                                <Label style="-fx-font-size: 12.5px; -fx-font-weight: bold; -fx-text-fill: #334155;" text="Confirm Password" />
-                                                <PasswordField fx:id="txtConfirmPassword" promptText="Re-enter your password" style="-fx-pref-height: 38px; -fx-background-color: #ffffff; -fx-border-color: #cbd5e1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 0 10px 0 10px; -fx-font-size: 12.5px; -fx-text-fill: #0f172a;" />
-                                            </children>
-                                        </VBox>
+                                        <VBox spacing="4.0" />
                                     </children>
                                 </VBox>
 
