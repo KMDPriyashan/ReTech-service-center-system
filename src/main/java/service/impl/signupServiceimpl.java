@@ -9,8 +9,7 @@ public class signupServiceimpl implements signupService {
     signupRepository repository = new signupRepository();
 
     @Override
-    public userDTO signupAuthentication(userDTO userDTO) {
+    public void signupAuthentication(userDTO userDTO) {
         repository.savedUserDetails(userDTO);
-        return null;
     }
 }

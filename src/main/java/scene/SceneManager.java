@@ -10,25 +10,46 @@ import java.io.IOException;
 public class SceneManager {
 
     public static Stage stage;
-    public static  void setStage(Stage primaryStage){
+    private static Scene mainScene;
+
+    public static void setStage(Stage primaryStage) {
         stage = primaryStage;
     }
 
-    public static void switchPage(String fxmlFile){
-        FXMLLoader loader = new FXMLLoader(SceneManager.class.getResource(fxmlFile));
-
+    public static void switchPage(String fxmlFile) {
+        if (stage == null) {
+            throw new IllegalStateException("Stage has not been initialized. Call SceneManager.setStage(primaryStage) first.");
+        }
 
         try {
+            boolean wasMaximized = stage.isMaximized();
+            boolean wasFullScreen = stage.isFullScreen();
+
+            FXMLLoader loader = new FXMLLoader(SceneManager.class.getResource(fxmlFile));
             Parent parent = loader.load();
 
-            Scene scene = new Scene(parent);
-            stage.setScene(scene);
+            if (mainScene == null) {
+                mainScene = new Scene(parent);
+                stage.setScene(mainScene);
+            } else {
+                // අලුත් Scene එකක් හදන්නේ නැතුව root node එක විතරක් මාරු කරනවා
+                mainScene.setRoot(parent);
+                if (stage.getScene() != mainScene) {
+                    stage.setScene(mainScene);
+                }
+            }
+
+            // Full screen හෝ Maximized තත්ත්වය දිගටම තියාගන්නවා
+            if (wasFullScreen) {
+                stage.setFullScreen(true);
+            } else if (wasMaximized) {
+                stage.setMaximized(true);
+            }
+
             stage.show();
 
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("Failed to load FXML: " + fxmlFile, e);
         }
-
     }
-
 }
