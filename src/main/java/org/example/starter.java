@@ -14,7 +14,7 @@ public class starter extends Application {
     public void start(Stage stage) throws Exception {
         HibernateUtil.getSessionFactory();
         SceneManager.setStage(stage);
-        SceneManager.switchPage("/view/LoginView.fxml");
+        SceneManager.switchPage("/view/SignupView.fxml");
     }
 
     @Override

@@ -16,11 +16,11 @@ public class loginPageRepository {
         try (Session session = HibernateUtil.getSessionFactory().openSession()){
             String authenticationSql = "SELECT u.id FROM UserEntity u WHERE u.username = :username AND u.password = :password";
 
-            Query<Long> query = session.createQuery(authenticationSql, Long.class);
+            Query<Integer> query = session.createQuery(authenticationSql, Integer.class);
             query.setParameter("username", username);
             query.setParameter("password", password);
 
-            Long result = query.uniqueResult();
+            Integer result = query.uniqueResult();
             if (result <= 0){
                 return false;
             }

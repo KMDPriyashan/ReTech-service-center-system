@@ -1,5 +1,6 @@
 package db;
 
+import entity.CustomerEntity;
 import entity.UserEntity;
 
 import org.hibernate.Session;
@@ -16,7 +17,8 @@ public class HibernateUtil {
                     .setProperty("hibernate.connection.username", "root")
                     .setProperty("hibernate.connection.password", "")
                     .setProperty("hibernate.hbm2ddl.auto", "update")
-                    .addAnnotatedClass(UserEntity.class);
+                    .addAnnotatedClass(UserEntity.class)
+                    .addAnnotatedClass(CustomerEntity.class);
 
             sessionFactory = configuration.buildSessionFactory();
 
