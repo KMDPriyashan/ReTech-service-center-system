@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-<AnchorPane prefHeight="720.0" prefWidth="1024.0" style="-fx-background-color: linear-gradient(to bottom right, #0f172a, #1e293b);" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.signupPageController">
+<AnchorPane prefHeight="720.0" prefWidth="1024.0" style="-fx-background-color: linear-gradient(to bottom right, #0f172a, #1e293b);" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.signupPageController">
     <children>
         <ScrollPane fitToHeight="true" fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <content>
@@ -41,7 +41,7 @@
                                         </StackPane>
                                         <Label style="-fx-font-family: 'System'; -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #0f172a;" text="ReTech" />
                                         <Label style="-fx-font-size: 12.5px; -fx-text-fill: #64748b;" text="Electronic Device Repair &amp; Service Center" />
-                                        <Label fx:id="lblModeBadge" style="-fx-background-color: #eff6ff; -fx-text-fill: #2563eb; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 3px 10px 3px 10px; -fx-background-radius: 999px; -fx-border-color: #bfdbfe; -fx-border-radius: 999px;" text="Staff Registration">
+                                        <Label fx:id="lblModeBadge" style="-fx-background-color: #eff6ff; -fx-text-fill: #2563eb; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 3px 10px 3px 10px; -fx-background-radius: 999px; -fx-border-color: #bfdbfe; -fx-border-radius: 999px;" text="User Registration">
                                             <VBox.margin>
                                                 <Insets top="2.0" />
                                             </VBox.margin>
@@ -54,7 +54,7 @@
                                 <!-- Section Heading -->
                                 <VBox spacing="2.0">
                                     <children>
-                                        <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0f172a;" text="Create Staff Account" />
+                                        <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0f172a;" text="Create Account" />
                                         <Label style="-fx-font-size: 12px; -fx-text-fill: #64748b;" text="Register a new user account for service center operations." wrapText="true" />
                                     </children>
                                 </VBox>
@@ -131,7 +131,6 @@
                                                                 <TextField fx:id="txtPasswordVisible" managed="false" promptText="Create a password" style="-fx-pref-height: 38px; -fx-background-color: #ffffff; -fx-border-color: #cbd5e1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 0 10px 0 10px; -fx-font-size: 12.5px; -fx-text-fill: #0f172a;" visible="false" />
                                                             </children>
                                                         </StackPane>
-                                                        <Button fx:id="btnTogglePassword" mnemonicParsing="false" onAction="#handleTogglePassword" prefHeight="38.0" style="-fx-background-color: #f8fafc; -fx-text-fill: #334155; -fx-font-size: 11.5px; -fx-font-weight: bold; -fx-border-color: #cbd5e1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-cursor: hand;" text="Show" />
                                                     </children>
                                                 </HBox>
                                             </children>
@@ -141,7 +140,7 @@
                                         <VBox spacing="4.0">
                                             <children>
                                                 <Label style="-fx-font-size: 12.5px; -fx-font-weight: bold; -fx-text-fill: #334155;" text="Confirm Password" />
-                                                <PasswordField fx:id="txtConfirmPassword" onAction="#handleSignUp" promptText="Re-enter your password" style="-fx-pref-height: 38px; -fx-background-color: #ffffff; -fx-border-color: #cbd5e1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 0 10px 0 10px; -fx-font-size: 12.5px; -fx-text-fill: #0f172a;" />
+                                                <PasswordField fx:id="txtConfirmPassword" promptText="Re-enter your password" style="-fx-pref-height: 38px; -fx-background-color: #ffffff; -fx-border-color: #cbd5e1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 0 10px 0 10px; -fx-font-size: 12.5px; -fx-text-fill: #0f172a;" />
                                             </children>
                                         </VBox>
                                     </children>
@@ -150,8 +149,8 @@
                                 <!-- Action Buttons -->
                                 <HBox spacing="12.0">
                                     <children>
-                                        <Button fx:id="btnClear" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleClear" prefHeight="40.0" style="-fx-background-color: #f1f5f9; -fx-text-fill: #334155; -fx-font-weight: bold; -fx-font-size: 13px; -fx-border-color: #cbd5e1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-cursor: hand;" text="Clear / Reset" HBox.hgrow="ALWAYS" />
-                                        <Button fx:id="btnSignUp" defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleSignUp" prefHeight="40.0" style="-fx-background-color: #2563eb; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8px; -fx-cursor: hand;" text="Sign Up" HBox.hgrow="ALWAYS" />
+                                        <Button fx:id="btnClear" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#btnHandleClearOnAction" prefHeight="40.0" style="-fx-background-color: #f1f5f9; -fx-text-fill: #334155; -fx-font-weight: bold; -fx-font-size: 13px; -fx-border-color: #cbd5e1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-cursor: hand;" text="Clear / Reset" HBox.hgrow="ALWAYS" />
+                                        <Button fx:id="btnSignUp" defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#btnHandleSignUpOnAction" prefHeight="40.0" style="-fx-background-color: #2563eb; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8px; -fx-cursor: hand;" text="Sign Up" HBox.hgrow="ALWAYS" />
                                     </children>
                                     <VBox.margin>
                                         <Insets top="4.0" />
@@ -167,7 +166,7 @@
                                     </padding>
                                     <children>
                                         <Label style="-fx-font-size: 12px; -fx-text-fill: #64748b;" text="Already have an account?" />
-                                        <Hyperlink fx:id="lnkBackToLogin" onAction="#handleBackToLogin" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #2563eb;" text="Sign In" />
+                                        <Hyperlink fx:id="lnkBackToLogin" onAction="#btnHandleBackToLoginOnAction" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #2563eb;" text="Sign In" />
                                     </children>
                                 </HBox>
                             </children>
