@@ -16,12 +16,15 @@ public class LoginViewPageController {
 
     loginPageService service = new loginPageServiceimpl();
 
-    public void btnClearHandle(ActionEvent actionEvent) {
+    public void btnClearHandleOnAction(ActionEvent actionEvent) {
+        txtUsername.clear();
+        txtPassword.clear();
+        txtUsername.requestFocus();
 
     }
 
-    public void btnHandleLogin(ActionEvent actionEvent) {
-        boolean authentication = service.authentication(txtUsername.getText(), txtPassword.getText());
+    public void btnHandleLoginOnAction(ActionEvent actionEvent) {
+        boolean authentication = service.loginAuthentication(txtUsername.getText(), txtPassword.getText());
         if (authentication){
             SceneManager.switchPage("/view/SignupView.fxml");
         }
