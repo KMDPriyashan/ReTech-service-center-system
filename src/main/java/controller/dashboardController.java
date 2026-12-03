@@ -1,4 +1,45 @@
 package controller;
 
+import javafx.event.ActionEvent;
+import scene.SceneManager;
+
 public class dashboardController {
+    public void handleNavDashboardOnAction(ActionEvent actionEvent) {
+        SceneManager.switchPage("/view/dashboard.fxml");
+    }
+
+    public void handleNavCustomersOnAction(ActionEvent actionEvent) {
+    }
+
+    public void handleNavIntakeOnAction(ActionEvent actionEvent) {
+    }
+
+    public void handleNavRepairsOnAction(ActionEvent actionEvent) {
+    }
+
+    public void handleNavPartsOnAction(ActionEvent actionEvent) {
+    }
+
+    public void handleNavAllocationOnAction(ActionEvent actionEvent) {
+    }
+
+    public void handleNavInvoicesOnAction(ActionEvent actionEvent) {
+    }
+
+    public void handleNavHistoryOnAction(ActionEvent actionEvent) {
+    }
+
+    public void handleNavReportsOnAction(ActionEvent actionEvent) {
+    }
+
+    public void handleLogoutOnAction(ActionEvent actionEvent) {
+        SceneManager.switchPage("/view/LoginView.fxml");
+    }
+
+    public void handleTableNavRepairsOnAction(ActionEvent actionEvent) {
+    }
+
+    public void handleRefreshOnAction(ActionEvent actionEvent) {
+        SceneManager.switchPage("/view/dashboard.fxml");
+    }
 }
