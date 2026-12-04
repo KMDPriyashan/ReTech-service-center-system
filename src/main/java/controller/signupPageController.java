@@ -8,6 +8,7 @@ import javafx.scene.control.TextField;
 import scene.SceneManager;
 import service.impl.signupServiceimpl;
 import service.signupService;
+import util.AlertUtil;
 
 public class signupPageController {
 
@@ -38,7 +39,14 @@ public class signupPageController {
         userDTO.setpassword(txtPassword.getText());
         userDTO.setActive(false);
 
-        service.signupAuthentication(userDTO);
+        boolean signupedAuthentication = service.signupAuthentication(userDTO);
+        AlertUtil.showConfirmation(
+                "Registration Successful",
+                "Account created successfully! Do you want to go to the Login page now?"
+        );
+        if (signupedAuthentication){
+            SceneManager.switchPage("/view/LoginView.fxml");
+        }
     }
 
     public void btnHandleBackToLoginOnAction(ActionEvent actionEvent) {

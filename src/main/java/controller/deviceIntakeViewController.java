@@ -1,9 +1,28 @@
 package controller;
 
+import DTO.RepairDTO;
 import javafx.event.ActionEvent;
+import javafx.scene.control.*;
 import scene.SceneManager;
+import service.RepairService;
+import service.impl.RepairServiceimpl;
 
 public class deviceIntakeViewController {
+
+    public TextField txtRepairId;
+    public ComboBox cmbCustomer;
+    public ComboBox cmbDeviceType;
+    public TextField txtBrand;
+    public TextField txtModel;
+    public TextField txtSerialNumber;
+    public DatePicker dpReceivedDate;
+    public DatePicker dpEstimatedDate;
+    public ComboBox cmbTechnician;
+    public TextField txtEstimatedCharge;
+    public TextArea txtReportedFault;
+    public Button btnClear;
+    public Button btnRegisterRepair;
+    RepairService service = new RepairServiceimpl();
 
     public void handleNavDashboard(ActionEvent actionEvent) {
         SceneManager.switchPage("/view/dashboard.fxml");
@@ -50,6 +69,20 @@ public class deviceIntakeViewController {
     }
 
     public void handleRegisterRepair(ActionEvent actionEvent) {
-        //TODO
+        RepairDTO repairDTO = new RepairDTO();
+
+        repairDTO.setRepairId(txtRepairId.getText());
+        repairDTO.setCustomerId(cmbCustomer.getValue().toString());
+        repairDTO.setDeviceType(cmbDeviceType.getValue().toString());
+        repairDTO.setBrand(txtBrand.getText());
+        repairDTO.setModel(txtModel.getText());
+        repairDTO.setSerialNumber(txtSerialNumber.getText());
+        repairDTO.setReceivedDate(dpReceivedDate.getValue());
+        repairDTO.setEstimatedCompletionDate(dpEstimatedDate.getValue());
+        repairDTO.setAssignedTechnician(cmbTechnician.getValue().toString());
+        repairDTO.setServiceCharge(Double.parseDouble(txtEstimatedCharge.getText()));
+        repairDTO.setTechnicianNotes(txtReportedFault.getText());
+
+        service.repairDataSaved(repairDTO);
     }
 }
