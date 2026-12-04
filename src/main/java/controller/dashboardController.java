@@ -9,6 +9,7 @@ public class dashboardController {
     }
 
     public void handleNavCustomersOnAction(ActionEvent actionEvent) {
+        SceneManager.switchPage("/view/customerView.fxml");
     }
 
     public void handleNavIntakeOnAction(ActionEvent actionEvent) {
