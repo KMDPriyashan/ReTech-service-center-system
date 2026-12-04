@@ -1,0 +1,101 @@
+package controller;
+
+import DTO.CustomerDTO;
+import javafx.event.ActionEvent;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.input.MouseEvent;
+import scene.SceneManager;
+import service.CustomerService;
+import service.impl.CustomerServiceimpl;
+
+public class CustomerViewController {
+    public TextField txtCustomerId;
+    public TextField txtFullName;
+    public TextField txtEmail;
+    public TextField txtPhone;
+    public TextArea txtAddress;
+
+    CustomerService service = new CustomerServiceimpl();
+
+    public void handleNavDashboard(ActionEvent actionEvent) {
+        SceneManager.switchPage("/view/dashboard.fxml");
+    }
+
+    public void handleNavCustomers(ActionEvent actionEvent) {
+        SceneManager.switchPage("/view/customerView.fxml");
+    }
+
+    public void handleNavIntake(ActionEvent actionEvent) {
+        //TODO
+    }
+
+    public void handleNavRepairs(ActionEvent actionEvent) {
+        //TODO
+    }
+
+    public void handleNavParts(ActionEvent actionEvent) {
+        //TODO
+    }
+
+    public void handleNavAllocation(ActionEvent actionEvent) {
+        //TODO
+    }
+
+    public void handleNavInvoices(ActionEvent actionEvent) {
+        //TODO
+    }
+
+    public void handleNavHistory(ActionEvent actionEvent) {
+        //TODO
+    }
+
+    public void handleNavReports(ActionEvent actionEvent) {
+        //TODO
+    }
+
+    public void handleLogout(ActionEvent actionEvent) {
+        //TODO
+    }
+
+    public void handleAddCustomer(ActionEvent actionEvent) {
+        CustomerDTO customerDTO = new CustomerDTO();
+        customerDTO.setCustomerId(txtCustomerId.getText());
+        customerDTO.setFullName(txtFullName.getText());
+        customerDTO.setEmail(txtEmail.getText());
+        customerDTO.setAddress(txtAddress.getText());
+        customerDTO.setPhone(txtPhone.getText());
+
+        service.customerDataSaved(customerDTO);
+    }
+
+    public void handleUpdateCustomer(ActionEvent actionEvent) {
+        //TODO
+    }
+
+    public void handleDeleteCustomer(ActionEvent actionEvent) {
+        //TODO
+    }
+
+    public void handleClearForm(ActionEvent actionEvent) {
+        txtCustomerId.clear();
+        txtFullName.clear();
+        txtAddress.clear();
+        txtEmail.clear();
+        txtPhone.clear();
+        txtCustomerId.requestFocus();
+    }
+
+    public void handleSearchCustomers(KeyEvent keyEvent) {
+        //TODO
+    }
+
+    public void handleResetSearch(ActionEvent actionEvent) {
+        //TODO
+    }
+
+    public void handleTableSelect(MouseEvent mouseEvent) {
+        //TODO
+    }
+}
