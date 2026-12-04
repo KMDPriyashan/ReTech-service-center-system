@@ -26,7 +26,7 @@ public class LoginViewPageController {
     public void btnHandleLoginOnAction(ActionEvent actionEvent) {
         boolean authentication = service.loginAuthentication(txtUsername.getText(), txtPassword.getText());
         if (authentication){
-            SceneManager.switchPage("/view/SignupView.fxml");
+            SceneManager.switchPage("/view/dashboard.fxml");
         }
     }
 }
