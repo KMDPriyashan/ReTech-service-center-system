@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<AnchorPane prefHeight="760.0" prefWidth="1280.0" style="-fx-background-color: #f1f5f9;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.CustomerViewController">
+    <children>
+        <BorderPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <!-- Left Navigation Sidebar -->
+            <left>
+                <VBox prefWidth="245.0" spacing="6.0" style="-fx-background-color: linear-gradient(to bottom, #0f172a, #1e293b); -fx-effect: dropshadow(three-pass-box, rgba(15, 23, 42, 0.25), 14, 0, 2, 0);" BorderPane.alignment="CENTER">
+                    <padding>
+                        <Insets bottom="18.0" left="14.0" right="14.0" top="20.0" />
+                    </padding>
+                    <children>
+                        <!-- Brand Header -->
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <padding>
+                                <Insets bottom="10.0" left="4.0" right="4.0" top="2.0" />
+                            </padding>
+                            <children>
+                                <StackPane maxHeight="42.0" maxWidth="42.0" minHeight="42.0" minWidth="42.0" style="-fx-background-color: #2563eb; -fx-background-radius: 10px;">
+                                    <children>
+                                        <SVGPath content="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="TRANSPARENT" stroke="#FFFFFF" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeWidth="2.0" />
+                                    </children>
+                                </StackPane>
+                                <VBox spacing="1.0">
+                                    <children>
+                                        <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #ffffff;" text="ReTech" />
+                                        <Label style="-fx-font-size: 10.5px; -fx-text-fill: #94a3b8;" text="Service Center Suite" />
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+
+                        <Separator opacity="0.2" />
+
+                        <Label style="-fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-fill: #64748b;" text="MAIN MENU">
+                            <padding>
+                                <Insets bottom="2.0" left="8.0" top="6.0" />
+                            </padding>
+                        </Label>
+
+                        <!-- Nav Buttons -->
+                        <Button fx:id="btnNavDashboard" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleNavDashboard" prefHeight="38.0" style="-fx-background-color: transparent; -fx-text-fill: #cbd5e1; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-background-radius: 8px; -fx-padding: 0 12px 0 12px; -fx-cursor: hand;" text="Main Dashboard" />
+                        <Button fx:id="btnNavCustomers" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleNavCustomers" prefHeight="38.0" style="-fx-background-color: #2563eb; -fx-text-fill: #ffffff; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-background-radius: 8px; -fx-padding: 0 12px 0 12px; -fx-cursor: hand;" text="Customers" />
+                        <Button fx:id="btnNavIntake" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleNavIntake" prefHeight="38.0" style="-fx-background-color: transparent; -fx-text-fill: #cbd5e1; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-background-radius: 8px; -fx-padding: 0 12px 0 12px; -fx-cursor: hand;" text="Device Intake" />
+                        <Button fx:id="btnNavRepairs" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleNavRepairs" prefHeight="38.0" style="-fx-background-color: transparent; -fx-text-fill: #cbd5e1; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-background-radius: 8px; -fx-padding: 0 12px 0 12px; -fx-cursor: hand;" text="Repair Management" />
+                        <Button fx:id="btnNavParts" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleNavParts" prefHeight="38.0" style="-fx-background-color: transparent; -fx-text-fill: #cbd5e1; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-background-radius: 8px; -fx-padding: 0 12px 0 12px; -fx-cursor: hand;" text="Spare Parts" />
+                        <Button fx:id="btnNavAllocation" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleNavAllocation" prefHeight="38.0" style="-fx-background-color: transparent; -fx-text-fill: #cbd5e1; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-background-radius: 8px; -fx-padding: 0 12px 0 12px; -fx-cursor: hand;" text="Parts Allocation" />
+                        <Button fx:id="btnNavInvoices" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleNavInvoices" prefHeight="38.0" style="-fx-background-color: transparent; -fx-text-fill: #cbd5e1; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-background-radius: 8px; -fx-padding: 0 12px 0 12px; -fx-cursor: hand;" text="Invoices &amp; Payment" />
+                        <Button fx:id="btnNavHistory" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleNavHistory" prefHeight="38.0" style="-fx-background-color: transparent; -fx-text-fill: #cbd5e1; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-background-radius: 8px; -fx-padding: 0 12px 0 12px; -fx-cursor: hand;" text="Repair History" />
+                        <Button fx:id="btnNavReports" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleNavReports" prefHeight="38.0" style="-fx-background-color: transparent; -fx-text-fill: #cbd5e1; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-background-radius: 8px; -fx-padding: 0 12px 0 12px; -fx-cursor: hand;" text="Reports &amp; Analytics" />
+
+                        <Region VBox.vgrow="ALWAYS" />
+                        <Separator opacity="0.2" />
+
+                        <!-- Logged-in User & Logout -->
+                        <VBox spacing="8.0" style="-fx-background-color: rgba(255, 255, 255, 0.06); -fx-background-radius: 10px; -fx-border-color: rgba(255, 255, 255, 0.12); -fx-border-radius: 10px;">
+                            <padding>
+                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                            </padding>
+                            <children>
+                                <VBox spacing="1.0">
+                                    <children>
+                                        <Label fx:id="lblCurrentUser" style="-fx-font-size: 12.5px; -fx-font-weight: bold; -fx-text-fill: #ffffff;" text="admin (Admin)" />
+                                        <Label fx:id="lblCurrentDate" style="-fx-font-size: 11px; -fx-text-fill: #94a3b8;" text="03 Dec 2026" />
+                                    </children>
+                                </VBox>
+                                <Button fx:id="btnLogout" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLogout" prefHeight="34.0" style="-fx-background-color: #dc2626; -fx-text-fill: #ffffff; -fx-font-size: 12px; -fx-font-weight: bold; -fx-background-radius: 7px; -fx-cursor: hand;" text="Logout" />
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+            </left>
+
+            <!-- Top Bar + Customer Management Workspace -->
+            <center>
+                <BorderPane BorderPane.alignment="CENTER">
+                    <!-- Top Header -->
+                    <top>
+                        <HBox alignment="CENTER_LEFT" prefHeight="64.0" spacing="12.0" style="-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0;" BorderPane.alignment="CENTER">
+                            <padding>
+                                <Insets bottom="10.0" left="24.0" right="24.0" top="10.0" />
+                            </padding>
+                            <children>
+                                <VBox spacing="1.0">
+                                    <children>
+                                        <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #0f172a;" text="Customer Management" />
+                                        <Label style="-fx-font-size: 11.5px; -fx-text-fill: #64748b;" text="Register, update, search, and manage service center customers" />
+                                    </children>
+                                </VBox>
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Label fx:id="lblTotalCustomersBadge" style="-fx-background-color: #eff6ff; -fx-text-fill: #2563eb; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 6px 12px 6px 12px; -fx-background-radius: 999px; -fx-border-color: #bfdbfe; -fx-border-radius: 999px;" text="Total: 0 Customers" />
+                            </children>
+                        </HBox>
+                    </top>
+
+                    <!-- Main Workspace -->
+                    <center>
+                        <ScrollPane fitToWidth="true" style="-fx-background-color: #f1f5f9; -fx-background: #f1f5f9;" BorderPane.alignment="CENTER">
+                            <content>
+                                <HBox spacing="18.0" style="-fx-background-color: #f1f5f9;">
+                                    <padding>
+                                        <Insets bottom="24.0" left="24.0" right="24.0" top="20.0" />
+                                    </padding>
+                                    <children>
+                                        <!-- Left Form Card: Customer Details & CRUD Actions -->
+                                        <VBox prefWidth="400.0" spacing="14.0" style="-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #e2e8f0; -fx-border-radius: 12px; -fx-effect: dropshadow(three-pass-box, rgba(15, 23, 42, 0.05), 8, 0, 0, 2);">
+                                            <padding>
+                                                <Insets bottom="18.0" left="20.0" right="20.0" top="18.0" />
+                                            </padding>
+                                            <children>
+                                                <VBox spacing="2.0">
+                                                    <children>
+                                                        <Label style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0f172a;" text="Customer Form" />
+                                                        <Label style="-fx-font-size: 11.5px; -fx-text-fill: #64748b;" text="Select a row from the table to edit or delete" />
+                                                    </children>
+                                                </VBox>
+
+                                                <Separator opacity="0.6" />
+
+                                                <!-- Status / Validation Banner -->
+                                                <HBox fx:id="statusBox" alignment="CENTER_LEFT" managed="false" spacing="8.0" style="-fx-background-color: #fef2f2; -fx-border-color: #fecaca; -fx-border-radius: 8px; -fx-background-radius: 8px;" visible="false">
+                                                    <padding>
+                                                        <Insets bottom="8.0" left="10.0" right="10.0" top="8.0" />
+                                                    </padding>
+                                                    <children>
+                                                        <Label fx:id="lblStatusMessage" style="-fx-text-fill: #dc2626; -fx-font-size: 12px; -fx-font-weight: bold;" text="Validation message" wrapText="true" HBox.hgrow="ALWAYS" />
+                                                    </children>
+                                                </HBox>
+
+                                                <!-- Customer ID -->
+                                                <VBox spacing="4.0">
+                                                    <children>
+                                                        <HBox alignment="CENTER_LEFT">
+                                                            <children>
+                                                                <Label style="-fx-font-size: 12.5px; -fx-font-weight: bold; -fx-text-fill: #334155;" text="Customer ID" />
+                                                                <Region HBox.hgrow="ALWAYS" />
+                                                                <Label style="-fx-font-size: 11px; -fx-text-fill: #94a3b8;" text="Auto-generated / Unique" />
+                                                            </children>
+                                                        </HBox>
+                                                        <TextField fx:id="txtCustomerId" promptText="Enter customer ID (CUST-0001)" style="-fx-pref-height: 38px; -fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 0 12px 0 12px; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-text-fill: #334155;" />
+                                                    </children>
+                                                </VBox>
+
+                                                <!-- Full Name -->
+                                                <VBox spacing="4.0">
+                                                    <children>
+                                                        <Label style="-fx-font-size: 12.5px; -fx-font-weight: bold; -fx-text-fill: #334155;" text="Full Name" />
+                                                        <TextField fx:id="txtFullName" promptText="Enter customer full name" style="-fx-pref-height: 38px; -fx-background-color: #ffffff; -fx-border-color: #cbd5e1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 0 12px 0 12px; -fx-font-size: 12.5px; -fx-text-fill: #0f172a;" />
+                                                    </children>
+                                                </VBox>
+
+                                                <!-- Email -->
+                                                <VBox spacing="4.0">
+                                                    <children>
+                                                        <Label style="-fx-font-size: 12.5px; -fx-font-weight: bold; -fx-text-fill: #334155;" text="Email Address" />
+                                                        <TextField fx:id="txtEmail" promptText="e.g. customer@example.com" style="-fx-pref-height: 38px; -fx-background-color: #ffffff; -fx-border-color: #cbd5e1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 0 12px 0 12px; -fx-font-size: 12.5px; -fx-text-fill: #0f172a;" />
+                                                    </children>
+                                                </VBox>
+
+                                                <!-- Phone Number -->
+                                                <VBox spacing="4.0">
+                                                    <children>
+                                                        <Label style="-fx-font-size: 12.5px; -fx-font-weight: bold; -fx-text-fill: #334155;" text="Phone Number" />
+                                                        <TextField fx:id="txtPhone" promptText="e.g. 0771234567" style="-fx-pref-height: 38px; -fx-background-color: #ffffff; -fx-border-color: #cbd5e1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 0 12px 0 12px; -fx-font-size: 12.5px; -fx-text-fill: #0f172a;" />
+                                                    </children>
+                                                </VBox>
+
+                                                <!-- Address -->
+                                                <VBox spacing="4.0">
+                                                    <children>
+                                                        <Label style="-fx-font-size: 12.5px; -fx-font-weight: bold; -fx-text-fill: #334155;" text="Address" />
+                                                        <TextArea fx:id="txtAddress" prefHeight="76.0" promptText="Enter street, city, or postal address" style="-fx-background-color: #ffffff; -fx-border-color: #cbd5e1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-font-size: 12.5px; -fx-text-fill: #0f172a;" wrapText="true" />
+                                                    </children>
+                                                </VBox>
+
+                                                <!-- CRUD Buttons: Add, Update, Delete, Clear -->
+                                                <GridPane hgap="10.0" vgap="10.0">
+                                                    <columnConstraints>
+                                                        <ColumnConstraints hgrow="ALWAYS" prefWidth="170.0" />
+                                                        <ColumnConstraints hgrow="ALWAYS" prefWidth="170.0" />
+                                                    </columnConstraints>
+                                                    <rowConstraints>
+                                                        <RowConstraints prefHeight="38.0" vgrow="SOMETIMES" />
+                                                        <RowConstraints prefHeight="38.0" vgrow="SOMETIMES" />
+                                                    </rowConstraints>
+                                                    <children>
+                                                        <Button fx:id="btnAdd" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleAddCustomer" prefHeight="38.0" style="-fx-background-color: #2563eb; -fx-text-fill: #ffffff; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-background-radius: 8px; -fx-cursor: hand;" text="Add Customer" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                                        <Button fx:id="btnUpdate" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleUpdateCustomer" prefHeight="38.0" style="-fx-background-color: #0284c7; -fx-text-fill: #ffffff; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-background-radius: 8px; -fx-cursor: hand;" text="Update" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                                        <Button fx:id="btnDelete" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleDeleteCustomer" prefHeight="38.0" style="-fx-background-color: #dc2626; -fx-text-fill: #ffffff; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-background-radius: 8px; -fx-cursor: hand;" text="Delete" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                                        <Button fx:id="btnClear" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleClearForm" prefHeight="38.0" style="-fx-background-color: #f1f5f9; -fx-text-fill: #334155; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-border-color: #cbd5e1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-cursor: hand;" text="Clear" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                                    </children>
+                                                </GridPane>
+                                            </children>
+                                        </VBox>
+
+                                        <!-- Right Table Card: Search & All Customers -->
+                                        <VBox spacing="12.0" style="-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #e2e8f0; -fx-border-radius: 12px; -fx-effect: dropshadow(three-pass-box, rgba(15, 23, 42, 0.05), 8, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                                            <padding>
+                                                <Insets bottom="18.0" left="20.0" right="20.0" top="18.0" />
+                                            </padding>
+                                            <children>
+                                                <!-- Search Bar -->
+                                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                                    <children>
+                                                        <VBox spacing="1.0">
+                                                            <children>
+                                                                <Label style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0f172a;" text="Customer Directory" />
+                                                                <Label style="-fx-font-size: 11.5px; -fx-text-fill: #64748b;" text="Search by Customer ID, Full Name, or Phone Number" />
+                                                            </children>
+                                                        </VBox>
+                                                        <Region HBox.hgrow="ALWAYS" />
+                                                        <TextField fx:id="txtSearch" onKeyReleased="#handleSearchCustomers" prefHeight="36.0" prefWidth="240.0" promptText="Search ID, name or phone..." style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 0 12px 0 12px; -fx-font-size: 12.5px; -fx-text-fill: #0f172a;" />
+                                                        <Button fx:id="btnResetSearch" mnemonicParsing="false" onAction="#handleResetSearch" prefHeight="36.0" style="-fx-background-color: #f1f5f9; -fx-text-fill: #334155; -fx-font-size: 12px; -fx-font-weight: bold; -fx-border-color: #cbd5e1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-cursor: hand; -fx-padding: 0 12px 0 12px;" text="Reset" />
+                                                    </children>
+                                                </HBox>
+
+                                                <Separator opacity="0.6" />
+
+                                                <!-- Customers TableView -->
+                                                <TableView fx:id="tblCustomers" onMouseClicked="#handleTableSelect" prefHeight="520.0" style="-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-radius: 8px;" VBox.vgrow="ALWAYS">
+                                                    <columns>
+                                                        <TableColumn fx:id="colCustomerId" prefWidth="115.0" text="Customer ID" />
+                                                        <TableColumn fx:id="colFullName" prefWidth="175.0" text="Full Name" />
+                                                        <TableColumn fx:id="colEmail" prefWidth="185.0" text="Email" />
+                                                        <TableColumn fx:id="colPhone" prefWidth="125.0" text="Phone" />
+                                                        <TableColumn fx:id="colAddress" prefWidth="210.0" text="Address" />
+                                                    </columns>
+                                                </TableView>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+                            </content>
+                        </ScrollPane>
+                    </center>
+                </BorderPane>
+            </center>
+        </BorderPane>
+    </children>
+</AnchorPane>
