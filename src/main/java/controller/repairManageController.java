@@ -35,7 +35,6 @@ public class repairManageController {
     public TableColumn colCustomer;
     public TableColumn colDevice;
     public TableColumn colTechnician;
-    public TableColumn colEstDate;
     public TableColumn colCharge;
     public TableColumn colStatus;
 
@@ -87,7 +86,6 @@ public class repairManageController {
         colCustomer.setCellValueFactory(new PropertyValueFactory<>("customerName"));
         colDevice.setCellValueFactory(new PropertyValueFactory<>("device"));
         colTechnician.setCellValueFactory(new PropertyValueFactory<>("assignedTechnician"));
-        colEstDate.setCellValueFactory(new PropertyValueFactory<>("estimatedCompletionDate"));
         colCharge.setCellValueFactory(new PropertyValueFactory<>("serviceCharge"));
         colStatus.setCellValueFactory(new PropertyValueFactory<>("repairStatus"));
     }
@@ -117,7 +115,7 @@ public class repairManageController {
             txtDeviceSummary.setText(selected.getDevice());
             cmbStatus.setValue(selected.getRepairStatus());
             cmbTechnician.setValue(selected.getAssignedTechnician());
-            txtServiceCharge.setText(String.valueOf(selected.getserviceCharge()));
+            txtServiceCharge.setText(String.valueOf(selected.getServiceCharge()));
             txtDiagnosisNotes.setText(selected.getTechnicianNotes() != null ? selected.getTechnicianNotes() : "");
         }
     }

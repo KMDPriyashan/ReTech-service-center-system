@@ -17,7 +17,7 @@ public class ManageRepairRepository {
         repairEntity.setCustomerName(manageRepairDTO.getCustomerName());
         repairEntity.setDevice(manageRepairDTO.getDevice());
         repairEntity.setRepairStatus(manageRepairDTO.getRepairStatus());
-        repairEntity.setServiceCharge(manageRepairDTO.getserviceCharge());
+        repairEntity.setServiceCharge(manageRepairDTO.getServiceCharge());
         repairEntity.setAssignedTechnician(manageRepairDTO.getAssignedTechnician());
         repairEntity.setTechnicianNotes(manageRepairDTO.getTechnicianNotes());
 

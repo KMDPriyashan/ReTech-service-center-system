@@ -21,7 +21,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-<AnchorPane prefHeight="760.0" prefWidth="1280.0" style="-fx-background-color: #f1f5f9;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.repairManageController">
+<AnchorPane prefHeight="760.0" prefWidth="1280.0" style="-fx-background-color: #f1f5f9;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.repairManageController">
     <children>
         <BorderPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <!-- Left Navigation Sidebar -->
@@ -259,9 +259,8 @@
                                                         <TableColumn fx:id="colCustomer" prefWidth="140.0" text="Customer" />
                                                         <TableColumn fx:id="colDevice" prefWidth="165.0" text="Device" />
                                                         <TableColumn fx:id="colTechnician" prefWidth="120.0" text="Technician" />
-                                                        <TableColumn fx:id="colEstDate" prefWidth="105.0" text="Est. Date" />
-                                                        <TableColumn fx:id="colCharge" prefWidth="100.0" text="Charge (LKR)" />
-                                                        <TableColumn fx:id="colStatus" prefWidth="115.0" text="Status" />
+                                                        <TableColumn fx:id="colCharge" prefWidth="149.5999755859375" text="Charge (LKR)" />
+                                                        <TableColumn fx:id="colStatus" prefWidth="65.59991455078125" text="Status" />
                                                     </columns>
                                                 </TableView>
                                             </children>
