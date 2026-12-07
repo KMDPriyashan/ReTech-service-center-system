@@ -17,6 +17,7 @@ public class dashboardController {
     }
 
     public void handleNavRepairsOnAction(ActionEvent actionEvent) {
+        SceneManager.switchPage("/view/RepairManage.fxml");
     }
 
     public void handleNavPartsOnAction(ActionEvent actionEvent) {
