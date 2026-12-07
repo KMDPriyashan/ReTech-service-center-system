@@ -7,6 +7,7 @@ import javafx.scene.control.TextField;
 import scene.SceneManager;
 import service.impl.loginPageServiceimpl;
 import service.loginPageService;
+import util.AlertUtil;
 
 public class LoginViewPageController {
     public PasswordField txtPassword;
@@ -26,6 +27,7 @@ public class LoginViewPageController {
     public void btnHandleLoginOnAction(ActionEvent actionEvent) {
         boolean authentication = service.loginAuthentication(txtUsername.getText(), txtPassword.getText());
         if (authentication){
+            AlertUtil.showInfo("Login Successful", "Welcome back, " + txtUsername.getText() + "!");
             SceneManager.switchPage("/view/dashboard.fxml");
         }
     }
