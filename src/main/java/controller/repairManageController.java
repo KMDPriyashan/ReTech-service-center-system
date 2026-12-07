@@ -139,7 +139,7 @@ public class repairManageController {
     }
 
     public void handleNavParts(ActionEvent actionEvent) {
-        //TODO
+        SceneManager.switchPage("/view/spareParts.fxml");
     }
 
     public void handleNavAllocation(ActionEvent actionEvent) {
