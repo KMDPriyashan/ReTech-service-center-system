@@ -92,4 +92,6 @@ public class ManageRepairDTO {
     public void setTechnicianNotes(String technicianNotes) {
         this.technicianNotes = technicianNotes;
     }
+
+
 }
