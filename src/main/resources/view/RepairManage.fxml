@@ -154,7 +154,7 @@
                                                         <VBox prefWidth="145.0" spacing="4.0">
                                                             <children>
                                                                 <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #334155;" text="Repair ID" />
-                                                                <TextField fx:id="txtRepairId" editable="false" promptText="REP-0001" style="-fx-pref-height: 36px; -fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 0 10px 0 10px; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-text-fill: #334155;" />
+                                                                <TextField fx:id="txtRepairId" promptText="Enter Repair ID (REP-0001)" style="-fx-pref-height: 36px; -fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 0 10px 0 10px; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-text-fill: #334155;" />
                                                             </children>
                                                         </VBox>
                                                         <VBox spacing="4.0" HBox.hgrow="ALWAYS">
