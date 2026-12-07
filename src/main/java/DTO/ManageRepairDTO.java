@@ -77,11 +77,11 @@ public class ManageRepairDTO {
         this.assignedTechnician = assignedTechnician;
     }
 
-    public double getserviceCharge() {
+    public double getServiceCharge() {
         return serviceCharge;
     }
 
-    public void setserviceCharge(double serviceCharge) {
+    public void setServiceCharge(double serviceCharge) {
         this.serviceCharge = serviceCharge;
     }
 

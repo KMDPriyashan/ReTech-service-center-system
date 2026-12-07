@@ -9,7 +9,7 @@ public class CustomerServiceimpl implements CustomerService {
     CustomerRepository repository = new CustomerRepository();
 
     @Override
-    public void customerDataSaved(CustomerDTO customerDTO) {
-        repository.customerDetailSaved(customerDTO);
+    public boolean customerDataSaved(CustomerDTO customerDTO) {
+        return repository.customerDetailSaved(customerDTO);
     }
 }

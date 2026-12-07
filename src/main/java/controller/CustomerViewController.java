@@ -9,6 +9,7 @@ import javafx.scene.input.MouseEvent;
 import scene.SceneManager;
 import service.CustomerService;
 import service.impl.CustomerServiceimpl;
+import util.AlertUtil;
 
 public class CustomerViewController {
     public TextField txtCustomerId;
@@ -67,7 +68,11 @@ public class CustomerViewController {
         customerDTO.setAddress(txtAddress.getText());
         customerDTO.setPhone(txtPhone.getText());
 
-        service.customerDataSaved(customerDTO);
+        boolean customerDataSaved = service.customerDataSaved(customerDTO);
+        if (customerDataSaved){
+            AlertUtil.showInfo("Data added Successful", "Do You Want to continue it, " + txtFullName.getText() + "!");
+            SceneManager.switchPage("/view/spareParts.fxml");
+        }
     }
 
     public void handleUpdateCustomer(ActionEvent actionEvent) {

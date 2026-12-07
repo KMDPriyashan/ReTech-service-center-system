@@ -6,6 +6,7 @@ import javafx.scene.control.*;
 import scene.SceneManager;
 import service.RepairService;
 import service.impl.RepairServiceimpl;
+import util.AlertUtil;
 
 public class deviceIntakeViewController {
 
@@ -83,6 +84,11 @@ public class deviceIntakeViewController {
         repairDTO.setServiceCharge(Double.parseDouble(txtEstimatedCharge.getText()));
         repairDTO.setTechnicianNotes(txtReportedFault.getText());
 
-        service.repairDataSaved(repairDTO);
+        boolean repairDataSaved = service.repairDataSaved(repairDTO);
+        if (repairDataSaved){
+            AlertUtil.showInfo("Data added Successful", "Do You Want to continue it, " + txtBrand.getText() + "!");
+            SceneManager.switchPage("/view/spareParts.fxml");
+        }
+
     }
 }

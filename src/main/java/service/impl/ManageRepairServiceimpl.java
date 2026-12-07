@@ -14,7 +14,7 @@ public class ManageRepairServiceimpl implements ManageRepairService {
 
     @Override
     public void manageRepairDetailSaved(ManageRepairDTO manageRepairDTO) {
-        repository.manageRepairDataSaved(manageRepairDTO);
+        boolean repairDataSaved = repository.manageRepairDataSaved(manageRepairDTO);
     }
 
     public List<ManageRepairDTO> getAllRepairs() {
@@ -28,7 +28,7 @@ public class ManageRepairServiceimpl implements ManageRepairService {
             dto.setDevice(entity.getDevice());
             dto.setRepairStatus(entity.getRepairStatus());
             dto.setAssignedTechnician(entity.getAssignedTechnician());
-            dto.setserviceCharge(entity.getServiceCharge());
+            dto.setServiceCharge(entity.getServiceCharge());
             dto.setTechnicianNotes(entity.getTechnicianNotes());
 
             manageRepairDTOList.add(dto);
