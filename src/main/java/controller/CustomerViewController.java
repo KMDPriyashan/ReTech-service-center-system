@@ -28,15 +28,15 @@ public class CustomerViewController {
     }
 
     public void handleNavIntake(ActionEvent actionEvent) {
-        //TODO
+        SceneManager.switchPage("/view/deviceIntakeView.fxml");
     }
 
     public void handleNavRepairs(ActionEvent actionEvent) {
-        //TODO
+        SceneManager.switchPage("/view/RepairManage.fxml");
     }
 
     public void handleNavParts(ActionEvent actionEvent) {
-        //TODO
+        SceneManager.switchPage("/view/spareParts.fxml");
     }
 
     public void handleNavAllocation(ActionEvent actionEvent) {

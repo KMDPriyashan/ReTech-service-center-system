@@ -21,6 +21,7 @@ public class dashboardController {
     }
 
     public void handleNavPartsOnAction(ActionEvent actionEvent) {
+        SceneManager.switchPage("/view/spareParts.fxml");
     }
 
     public void handleNavAllocationOnAction(ActionEvent actionEvent) {
