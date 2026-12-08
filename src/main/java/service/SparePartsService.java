@@ -3,6 +3,9 @@ package service;
 
 import DTO.SparePartsDTO;
 
+import java.util.List;
+
 public interface SparePartsService {
-    public void sparePartsDataSaved(SparePartsDTO sparePartsDTO);
+    public boolean sparePartsDataSaved(SparePartsDTO sparePartsDTO);
+    List<SparePartsDTO> getAllParts();
 }
