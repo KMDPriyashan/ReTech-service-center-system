@@ -14,7 +14,7 @@ public class ManageRepairServiceimpl implements ManageRepairService {
 
     @Override
     public void manageRepairDetailSaved(ManageRepairDTO manageRepairDTO) {
-        repository.manageRepairDataSaved(manageRepairDTO);
+        boolean repairDataSaved = repository.manageRepairDataSaved(manageRepairDTO);
     }
 
     public List<ManageRepairDTO> getAllRepairs() {
