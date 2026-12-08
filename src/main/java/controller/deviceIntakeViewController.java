@@ -21,6 +21,7 @@ public class deviceIntakeViewController {
     public ComboBox cmbTechnician;
     public TextField txtEstimatedCharge;
     public TextArea txtReportedFault;
+
     public Button btnClear;
     public Button btnRegisterRepair;
     RepairService service = new RepairServiceimpl();
@@ -46,7 +47,7 @@ public class deviceIntakeViewController {
     }
 
     public void handleNavAllocation(ActionEvent actionEvent) {
-        //TODO
+        SceneManager.switchPage("/view/partsAllocationView.fxml");
     }
 
     public void handleNavInvoices(ActionEvent actionEvent) {
@@ -62,11 +63,30 @@ public class deviceIntakeViewController {
     }
 
     public void handleLogout(ActionEvent actionEvent) {
-        //TODO
+        if (AlertUtil.showConfirmation("Logout", "Are you sure you want to logout?")) {
+            SceneManager.switchPage("/view/LoginView.fxml");
+        }
     }
 
     public void handleClearForm(ActionEvent actionEvent) {
-        //TODO
+        txtRepairId.clear();
+        txtBrand.clear();
+        txtModel.clear();
+        txtEstimatedCharge.clear();
+        txtSerialNumber.clear();
+        txtReportedFault.clear();
+        cmbCustomer.getSelectionModel().clearSelection();
+        cmbCustomer.setValue(null);
+
+        cmbDeviceType.getSelectionModel().clearSelection();
+        cmbDeviceType.setValue(null);
+
+        cmbTechnician.getSelectionModel().clearSelection();
+        cmbTechnician.setValue(null);
+
+        dpEstimatedDate.setValue(null);
+        dpReceivedDate.setValue(null);
+        txtRepairId.requestFocus();
     }
 
     public void handleRegisterRepair(ActionEvent actionEvent) {

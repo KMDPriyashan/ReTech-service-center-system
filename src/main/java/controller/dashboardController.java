@@ -25,6 +25,7 @@ public class dashboardController {
     }
 
     public void handleNavAllocationOnAction(ActionEvent actionEvent) {
+        SceneManager.switchPage("/view/partsAllocationView.fxml");
     }
 
     public void handleNavInvoicesOnAction(ActionEvent actionEvent) {
