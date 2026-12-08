@@ -43,4 +43,15 @@ public class SparePartsServiceimpl implements SparePartsService {
         }
         return sparePartsDTOS;
     }
+
+    @Override
+    public boolean updateSparePartsDataSaved(SparePartsDTO sparePartsDTO) {
+        return repository.updateSparePartOnTable(sparePartsDTO);
+    }
+
+    @Override
+    public boolean deleteSparePartsById(String id) {
+        repository.deleteSparePartsById(id);
+        return false;
+    }
 }

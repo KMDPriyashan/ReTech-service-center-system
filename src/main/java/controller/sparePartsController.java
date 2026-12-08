@@ -69,6 +69,11 @@ public class sparePartsController {
                 "RAM / Memory"
         );
         cmbCategory.setItems(category);
+
+        ObservableList<String> filterCategories = FXCollections.observableArrayList("All Categories");
+        filterCategories.addAll(category);
+        cmbFilterCategory.setItems(filterCategories);
+        cmbFilterCategory.setValue("All Categories");
     }
 
     public void setupTableColumns(){
@@ -122,7 +127,7 @@ public class sparePartsController {
     }
 
     public void handleNavAllocation(ActionEvent actionEvent) {
-        //TODO
+        SceneManager.switchPage("/view/partsAllocationView.fxml");
     }
 
     public void handleNavInvoices(ActionEvent actionEvent) {
@@ -163,27 +168,94 @@ public class sparePartsController {
     }
 
     public void handleUpdatePart(ActionEvent actionEvent) {
-        //TODO
+        SparePartsDTO sparePartsDTO = new SparePartsDTO();
+
+        sparePartsDTO.setCode(txtPartId.getText());
+        sparePartsDTO.setPartName(txtPartName.getText());
+        sparePartsDTO.setCategory(cmbCategory.getValue());
+        sparePartsDTO.setCompatibleModel(txtCompatibleModel.getText());
+        sparePartsDTO.setQuantity(Integer.parseInt(txtQuantity.getText()));
+        sparePartsDTO.setReorderLevel(Integer.parseInt(txtReorderLevel.getText()));
+        sparePartsDTO.setUnitPrice(Double.parseDouble(txtUnitPrice.getText()));
+        sparePartsDTO.setSupplier(txtSupplier.getText());
+
+        boolean sparePartsDataSaved = service.updateSparePartsDataSaved(sparePartsDTO);
+        if (sparePartsDataSaved){
+            AlertUtil.showInfo("Data updated Successful", "Do You Want to continue it, " + txtPartId.getText() + "!");
+            SceneManager.switchPage("/view/spareParts.fxml");
+        }
+
     }
 
     public void handleClearForm(ActionEvent actionEvent) {
-        //TODO
+        txtPartId.clear();
+        txtPartName.clear();
+        txtCompatibleModel.clear();
+
+        cmbCategory.getSelectionModel().clearSelection();
+        cmbCategory.setValue(null);
+
+        txtQuantity.clear();
+        txtReorderLevel.clear();
+        txtUnitPrice.clear();
+        txtSupplier.clear();
+
+        txtPartId.requestFocus();
+
     }
 
     public void handleDeletePart(ActionEvent actionEvent) {
-        //TODO
+        boolean deleted = service.deleteSparePartsById(txtPartId.getText());
+        if (deleted){
+            AlertUtil.showInfo("Spare Parts deleted Successful", "Do You Want to continue it, " + txtPartId.getText() + "!");
+            SceneManager.switchPage("/view/spareParts.fxml");
+        }
     }
 
     public void handleFilterParts(ActionEvent actionEvent) {
-        //TODO
+        applyFilters();
     }
 
     public void handleSearchParts(KeyEvent keyEvent) {
-        //TODO
+        applyFilters();
     }
 
     public void handleResetFilter(ActionEvent actionEvent) {
-        //TODO
+        cmbFilterCategory.setValue("All Categories");
+        txtSearch.clear();
+
+        if (filteredSpareParts != null) {
+            filteredSpareParts.setPredicate(part -> true);
+        }
+
+        tblSpareParts.getSelectionModel().clearSelection();
+    }
+    private void applyFilters() {
+        if (filteredSpareParts == null) {
+            return;
+        }
+
+        String selectedCategory = cmbFilterCategory.getValue().toString();
+        String keyword = txtSearch.getText() == null ? "" : txtSearch.getText().trim().toLowerCase();
+
+        filteredSpareParts.setPredicate(part -> {
+            if (part == null) {
+                return false;
+            }
+
+            boolean matchCategory = selectedCategory == null
+                    || selectedCategory.isBlank()
+                    || "All Categories".equalsIgnoreCase(selectedCategory)
+                    || (part.getCategory() != null && part.getCategory().equalsIgnoreCase(selectedCategory));
+
+            boolean matchKeyword = keyword.isEmpty()
+                    || (part.getCode() != null && part.getCode().toLowerCase().contains(keyword))
+                    || (part.getPartName() != null && part.getPartName().toLowerCase().contains(keyword))
+                    || (part.getSupplier() != null && part.getSupplier().toLowerCase().contains(keyword))
+                    || (part.getCompatibleModel() != null && part.getCompatibleModel().toLowerCase().contains(keyword));
+
+            return matchCategory && matchKeyword;
+        });
     }
 
 }

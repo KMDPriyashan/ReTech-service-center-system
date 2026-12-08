@@ -257,10 +257,10 @@
                                                     <columns>
                                                         <TableColumn fx:id="colRepairId" prefWidth="95.0" text="Repair ID" />
                                                         <TableColumn fx:id="colCustomer" prefWidth="140.0" text="Customer" />
-                                                        <TableColumn fx:id="colDevice" prefWidth="165.0" text="Device" />
-                                                        <TableColumn fx:id="colTechnician" prefWidth="120.0" text="Technician" />
-                                                        <TableColumn fx:id="colCharge" prefWidth="149.5999755859375" text="Charge (LKR)" />
-                                                        <TableColumn fx:id="colStatus" prefWidth="65.59991455078125" text="Status" />
+                                                        <TableColumn fx:id="colDevice" prefWidth="138.3999786376953" text="Device" />
+                                                        <TableColumn fx:id="colTechnician" prefWidth="147.20001220703125" text="Technician" />
+                                                        <TableColumn fx:id="colCharge" prefWidth="102.4000244140625" text="Charge (LKR)" />
+                                                        <TableColumn fx:id="colStatus" prefWidth="112.79998779296875" text="Status" />
                                                     </columns>
                                                 </TableView>
                                             </children>
