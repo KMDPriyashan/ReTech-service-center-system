@@ -42,6 +42,7 @@ public class dashboardController {
     }
 
     public void handleTableNavRepairsOnAction(ActionEvent actionEvent) {
+        SceneManager.switchPage("/view/deviceIntakeView.fxml");
     }
 
     public void handleRefreshOnAction(ActionEvent actionEvent) {

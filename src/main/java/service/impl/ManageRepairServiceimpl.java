@@ -36,4 +36,14 @@ public class ManageRepairServiceimpl implements ManageRepairService {
 
         return manageRepairDTOList;
     }
+
+    @Override
+    public boolean updateRapairDataSaved(ManageRepairDTO manageRepairDTO) {
+        return repository.updateRepairDataSaved(manageRepairDTO);
+    }
+
+    @Override
+    public boolean deleteRepairData(String repairId) {
+        return repository.deleteRepairDataOnTable(repairId);
+    }
 }
