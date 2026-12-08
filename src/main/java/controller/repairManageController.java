@@ -141,7 +141,7 @@ public class repairManageController {
     }
 
     public void handleNavAllocation(ActionEvent actionEvent) {
-        //TODO
+        SceneManager.switchPage("/view/partsAllocationView.fxml");
     }
 
     public void handleNavInvoices(ActionEvent actionEvent) {
