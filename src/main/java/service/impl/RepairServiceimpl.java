@@ -9,7 +9,7 @@ public class RepairServiceimpl implements RepairService {
     RepairRepository repository = new RepairRepository();
 
     @Override
-    public void repairDataSaved(RepairDTO repairDTO) {
-        repository.repairDetailSaved(repairDTO);
+    public boolean repairDataSaved(RepairDTO repairDTO) {
+        return repository.repairDetailSaved(repairDTO);
     }
 }
