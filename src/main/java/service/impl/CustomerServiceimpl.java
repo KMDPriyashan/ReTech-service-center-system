@@ -41,4 +41,9 @@ public class CustomerServiceimpl implements CustomerService {
     public boolean updateCustomerDataSaved(CustomerDTO customerDTO) {
         return repository.updateCustomerSavedOnTable(customerDTO);
     }
+
+    @Override
+    public boolean deleteCustomer(CustomerDTO customerDTO) {
+        return repository.deleteCustomerById(customerDTO);
+    }
 }

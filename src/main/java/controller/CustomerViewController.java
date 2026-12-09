@@ -7,10 +7,7 @@ import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
@@ -35,6 +32,8 @@ public class CustomerViewController {
     public TableColumn colAddress;
 
     private final ObservableList<CustomerDTO> masterCustomerList = FXCollections.observableArrayList();
+    public TextField txtSearch;
+    public Button btnResetSearch;
     private FilteredList<CustomerDTO> filteredCustomers;
 
     CustomerService service = new CustomerServiceimpl();
@@ -145,7 +144,19 @@ public class CustomerViewController {
     }
 
     public void handleDeleteCustomer(ActionEvent actionEvent) {
-        //TODO
+        CustomerDTO customerDTO = new CustomerDTO();
+
+        customerDTO.setCustomerId(txtCustomerId.getText());
+        customerDTO.setFullName(txtFullName.getText());
+        customerDTO.setEmail(txtEmail.getText());
+        customerDTO.setAddress(txtAddress.getText());
+        customerDTO.setPhone(txtPhone.getText());
+
+        boolean deleted = service.deleteCustomer(customerDTO);
+        if (deleted){
+            AlertUtil.showInfo("User deleted Successful", "Do You Want to continue it, " + txtFullName.getText() + "!");
+            SceneManager.switchPage("/view/customerView.fxml");
+        }
     }
 
     public void handleClearForm(ActionEvent actionEvent) {
@@ -158,11 +169,42 @@ public class CustomerViewController {
     }
 
     public void handleSearchCustomers(KeyEvent keyEvent) {
-        //TODO
+        if (filteredCustomers == null) {
+            return;
+        }
+
+        String keyword = txtSearch.getText() == null ? "" : txtSearch.getText().trim().toLowerCase();
+
+        filteredCustomers.setPredicate(customer -> {
+            // Search box එක හිස් නම් සියලුම customers පෙන්නනවා
+            if (keyword.isEmpty()) {
+                return true;
+            }
+
+            // Customer ID, Name, Phone, Email, Address වලින් match වෙනවද බලනවා
+            boolean matchId = customer.getCustomerId() != null
+                    && customer.getCustomerId().toLowerCase().contains(keyword);
+
+            boolean matchName = customer.getFullName() != null
+                    && customer.getFullName().toLowerCase().contains(keyword);
+
+            boolean matchPhone = customer.getPhone() != null
+                    && customer.getPhone().toLowerCase().contains(keyword);
+
+            boolean matchEmail = customer.getEmail() != null
+                    && customer.getEmail().toLowerCase().contains(keyword);
+
+            return matchId || matchName || matchPhone || matchEmail;
+        });
     }
 
     public void handleResetSearch(ActionEvent actionEvent) {
-        //TODO
+        txtSearch.clear();
+
+        if (filteredCustomers != null) {
+            filteredCustomers.setPredicate(customer -> true);
+        }
+        tblCustomers.getSelectionModel().clearSelection();
     }
 
 }

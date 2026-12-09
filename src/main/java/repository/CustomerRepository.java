@@ -62,4 +62,31 @@ public class CustomerRepository {
             return false;
         }
     }
+
+    public boolean deleteCustomerById(CustomerDTO customerDTO) {
+        if (customerDTO.getCustomerId() == null || customerDTO.getCustomerId().trim().isEmpty()) {
+            return false;
+        }
+
+        Transaction transaction = null;
+
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            transaction = session.beginTransaction();
+            CustomerEntity existCustomerEntity = session.find(CustomerEntity.class, customerDTO.getCustomerId());
+
+            if (existCustomerEntity == null) {
+                return false;
+            }
+            session.remove(existCustomerEntity);
+            transaction.commit();
+            return true;
+
+        } catch (Exception e) {
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+            e.printStackTrace();
+            return false;
+        }
+    }
 }

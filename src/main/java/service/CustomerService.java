@@ -9,4 +9,6 @@ public interface CustomerService {
     List<CustomerDTO> getAllParts();
 
     boolean updateCustomerDataSaved(CustomerDTO customerDTO);
+
+    boolean deleteCustomer(CustomerDTO customerDTO);
 }
