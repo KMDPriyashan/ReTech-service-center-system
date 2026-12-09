@@ -36,4 +36,9 @@ public class CustomerServiceimpl implements CustomerService {
         }
         return customerDTOS;
     }
+
+    @Override
+    public boolean updateCustomerDataSaved(CustomerDTO customerDTO) {
+        return repository.updateCustomerSavedOnTable(customerDTO);
+    }
 }
