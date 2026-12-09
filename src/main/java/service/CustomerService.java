@@ -7,4 +7,6 @@ import java.util.List;
 public interface CustomerService {
     public boolean customerDataSaved(CustomerDTO customerDTO);
     List<CustomerDTO> getAllParts();
+
+    boolean updateCustomerDataSaved(CustomerDTO customerDTO);
 }
