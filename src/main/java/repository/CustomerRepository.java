@@ -3,6 +3,12 @@ package repository;
 import DTO.CustomerDTO;
 import db.HibernateUtil;
 import entity.CustomerEntity;
+import entity.SparePartsEntity;
+import org.hibernate.Session;
+import org.hibernate.query.Query;
+
+import java.util.Collections;
+import java.util.List;
 
 public class CustomerRepository {
     public boolean customerDetailSaved(CustomerDTO customerDTO){
@@ -20,4 +26,15 @@ public class CustomerRepository {
 
     }
 
+    public List<CustomerEntity> loadAllCustomer() {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            Query<CustomerEntity> query = session.createQuery(
+                    "FROM CustomerEntity", CustomerEntity.class
+            );
+            return query.list();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Collections.emptyList();
+        }
+    }
 }
