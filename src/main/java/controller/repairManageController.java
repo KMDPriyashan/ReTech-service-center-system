@@ -1,5 +1,6 @@
 package controller;
 
+import DTO.CustomerDTO;
 import DTO.ManageRepairDTO;
 import DTO.RepairDTO;
 import javafx.beans.property.SimpleStringProperty;
@@ -157,21 +158,90 @@ public class repairManageController {
     }
 
     public void handleUpdateRepair(ActionEvent actionEvent) {
+        ManageRepairDTO manageRepairDTO = new ManageRepairDTO();
+
+        manageRepairDTO.setRepairId(txtRepairId.getText());
+        manageRepairDTO.setCustomerName(txtCustomerName.getText());
+        manageRepairDTO.setDevice(txtDeviceSummary.getText());
+        manageRepairDTO.setRepairStatus(cmbStatus.getValue().toString());
+        manageRepairDTO.setAssignedTechnician(cmbTechnician.getValue().toString());
+        manageRepairDTO.setServiceCharge(Double.parseDouble(txtServiceCharge.getText()));
+        manageRepairDTO.setTechnicianNotes(txtDiagnosisNotes.getText());
+
+        boolean updateSaved = service.updateRapairDataSaved(manageRepairDTO);
+        if (updateSaved){
+            AlertUtil.showInfo("Data updated Successful", "Do You Want to continue it, " + txtCustomerName.getText() + "!");
+            SceneManager.switchPage("/view/RepairManage.fxml");
+        }
     }
 
     public void handleClearForm(ActionEvent actionEvent) {
+        txtRepairId.clear();
+        txtCustomerName.clear();
+        txtDeviceSummary.clear();
+
+        cmbStatus.getSelectionModel().clearSelection();
+        cmbStatus.setValue(null);
+
+        cmbTechnician.getSelectionModel().clearSelection();
+        cmbTechnician.setValue(null);
+
+        txtServiceCharge.clear();
+        txtDiagnosisNotes.clear();
+        txtRepairId.requestFocus();
     }
 
     public void handleCancelRepair(ActionEvent actionEvent) {
+
+        String repairId = txtRepairId.getText();
+
+        boolean deleted = service.deleteRepairData(repairId);
+        if (deleted){
+            AlertUtil.showInfo("Repair deleted Successful", "Do You Want to continue it, " + txtRepairId.getText() + "!");
+            SceneManager.switchPage("/view/customerView.fxml");
+        }
     }
 
     public void handleFilterRepairs(ActionEvent actionEvent) {
+        applyFilters();
     }
 
     public void handleSearchRepairs(KeyEvent keyEvent) {
+        applyFilters();
     }
 
     public void handleResetFilter(ActionEvent actionEvent) {
+        cmbFilterStatus.setValue("All Statuses");
+        txtSearch.clear();
+
+        if (filteredRepairs != null) {
+            filteredRepairs.setPredicate(repair -> true);
+        }
+
+        tblRepairs.getSelectionModel().clearSelection();
+    }
+
+    private void applyFilters() {
+        if (filteredRepairs == null) {
+            return;
+        }
+
+        String selectedStatus = cmbFilterStatus.getValue();
+        String keyword = txtSearch.getText() == null ? "" : txtSearch.getText().trim().toLowerCase();
+
+        filteredRepairs.setPredicate(repair -> {
+
+            boolean matchStatus = (selectedStatus == null || "All Statuses".equalsIgnoreCase(selectedStatus))
+                    || (repair.getRepairStatus() != null && repair.getRepairStatus().equalsIgnoreCase(selectedStatus));
+
+            boolean matchKeyword = keyword.isEmpty()
+                    || (repair.getRepairId() != null && repair.getRepairId().toLowerCase().contains(keyword))
+                    || (repair.getCustomerName() != null && repair.getCustomerName().toLowerCase().contains(keyword))
+                    || (repair.getDevice() != null && repair.getDevice().toLowerCase().contains(keyword))
+                    || (repair.getAssignedTechnician() != null && repair.getAssignedTechnician().toLowerCase().contains(keyword));
+
+            return matchStatus && matchKeyword;
+        });
     }
 
     public void handleLogout(ActionEvent actionEvent) {
