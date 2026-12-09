@@ -2,8 +2,10 @@ package repository;
 
 import DTO.ManageRepairDTO;
 import db.HibernateUtil;
+import entity.CustomerEntity;
 import entity.ManageRepairEntity;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.hibernate.query.Query;
 
 import java.util.Collections;
@@ -34,6 +36,60 @@ public class ManageRepairRepository {
         } catch (Exception e) {
             e.printStackTrace();
             return Collections.emptyList();
+        }
+    }
+
+    public boolean updateRepairDataSaved(ManageRepairDTO manageRepairDTO) {
+        Transaction transaction = null;
+        try(Session session = HibernateUtil.getSessionFactory().openSession()){
+            transaction = session.beginTransaction();
+            ManageRepairEntity existRepairsEntity = session.find(ManageRepairEntity.class, manageRepairDTO.getRepairId());
+
+            existRepairsEntity.setRepairId(manageRepairDTO.getRepairId());
+            existRepairsEntity.setCustomerName(manageRepairDTO.getCustomerName());
+            existRepairsEntity.setDevice(manageRepairDTO.getDevice());
+            existRepairsEntity.setRepairStatus(manageRepairDTO.getRepairStatus());
+            existRepairsEntity.setServiceCharge(manageRepairDTO.getServiceCharge());
+            existRepairsEntity.setAssignedTechnician(manageRepairDTO.getAssignedTechnician());
+            existRepairsEntity.setTechnicianNotes(manageRepairDTO.getTechnicianNotes());
+
+            transaction.commit();
+            return true;
+
+        } catch (Exception e) {
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public boolean deleteRepairDataOnTable(String repairId) {
+        if (repairId == null || repairId.trim().isEmpty()) {
+            return false;
+        }
+        Transaction transaction = null;
+
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            transaction = session.beginTransaction();
+
+            ManageRepairEntity existRepairEntity = session.find(ManageRepairEntity.class, repairId);
+
+            if (existRepairEntity == null) {
+                return false;
+            }
+
+            session.remove(existRepairEntity);
+            transaction.commit();
+            return true;
+
+        } catch (Exception e) {
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+            e.printStackTrace();
+            return false;
         }
     }
 }
