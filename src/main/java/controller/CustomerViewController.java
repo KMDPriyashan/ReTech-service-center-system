@@ -130,7 +130,18 @@ public class CustomerViewController {
     }
 
     public void handleUpdateCustomer(ActionEvent actionEvent) {
-        //TODO
+        CustomerDTO customerDTO = new CustomerDTO();
+        customerDTO.setCustomerId(txtCustomerId.getText());
+        customerDTO.setFullName(txtFullName.getText());
+        customerDTO.setEmail(txtEmail.getText());
+        customerDTO.setAddress(txtAddress.getText());
+        customerDTO.setPhone(txtPhone.getText());
+
+        boolean updateSaved = service.updateCustomerDataSaved(customerDTO);
+        if (updateSaved){
+            AlertUtil.showInfo("Data updated Successful", "Do You Want to continue it, " + txtFullName.getText() + "!");
+            SceneManager.switchPage("/view/customerView.fxml");
+        }
     }
 
     public void handleDeleteCustomer(ActionEvent actionEvent) {
