@@ -1,9 +1,17 @@
 package controller;
 
 import DTO.CustomerDTO;
+import DTO.SparePartsDTO;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import scene.SceneManager;
@@ -11,14 +19,58 @@ import service.CustomerService;
 import service.impl.CustomerServiceimpl;
 import util.AlertUtil;
 
+import java.util.List;
+
 public class CustomerViewController {
     public TextField txtCustomerId;
     public TextField txtFullName;
     public TextField txtEmail;
     public TextField txtPhone;
     public TextArea txtAddress;
+    public TableView tblCustomers;
+    public TableColumn colCustomerId;
+    public TableColumn colFullName;
+    public TableColumn colEmail;
+    public TableColumn colPhone;
+    public TableColumn colAddress;
+
+    private final ObservableList<CustomerDTO> masterCustomerList = FXCollections.observableArrayList();
+    private FilteredList<CustomerDTO> filteredCustomers;
 
     CustomerService service = new CustomerServiceimpl();
+
+    @FXML
+    public void initialize(){
+        loadAllCustomer();
+        setupTableColumns();
+    }
+
+    private void setupTableColumns() {
+        colCustomerId.setCellValueFactory(new PropertyValueFactory<>("customerId"));
+        colFullName.setCellValueFactory(new PropertyValueFactory<>("fullName"));
+        colEmail.setCellValueFactory(new PropertyValueFactory<>("email"));
+        colPhone.setCellValueFactory(new PropertyValueFactory<>("phone"));
+        colAddress.setCellValueFactory(new PropertyValueFactory<>("address"));
+    }
+
+    private void loadAllCustomer() {
+        List<CustomerDTO> sparePartsDTOList = service.getAllParts();
+        masterCustomerList.setAll(sparePartsDTOList);
+
+        filteredCustomers = new FilteredList<>(masterCustomerList, parts -> true);
+        tblCustomers.setItems(filteredCustomers);
+    }
+
+    public void handleTableSelect(MouseEvent mouseEvent) {
+        CustomerDTO selected = (CustomerDTO) tblCustomers.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            txtCustomerId.setText(selected.getCustomerId());
+            txtFullName.setText(selected.getFullName());
+            txtEmail.setText(selected.getEmail());
+            txtPhone.setText(selected.getPhone());
+            txtAddress.setText(selected.getAddress());
+        }
+    }
 
     public void handleNavDashboard(ActionEvent actionEvent) {
         SceneManager.switchPage("/view/dashboard.fxml");
@@ -41,7 +93,7 @@ public class CustomerViewController {
     }
 
     public void handleNavAllocation(ActionEvent actionEvent) {
-        //TODO
+        SceneManager.switchPage("/view/partsAllocationView.fxml");
     }
 
     public void handleNavInvoices(ActionEvent actionEvent) {
@@ -57,7 +109,9 @@ public class CustomerViewController {
     }
 
     public void handleLogout(ActionEvent actionEvent) {
-        //TODO
+        if (AlertUtil.showConfirmation("Logout", "Are you sure you want to logout?")) {
+            SceneManager.switchPage("/view/LoginView.fxml");
+        }
     }
 
     public void handleAddCustomer(ActionEvent actionEvent) {
@@ -100,7 +154,4 @@ public class CustomerViewController {
         //TODO
     }
 
-    public void handleTableSelect(MouseEvent mouseEvent) {
-        //TODO
-    }
 }
