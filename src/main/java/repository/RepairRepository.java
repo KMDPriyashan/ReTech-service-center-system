@@ -3,6 +3,11 @@ package repository;
 import DTO.RepairDTO;
 import db.HibernateUtil;
 import entity.RepairEntity;
+import org.hibernate.Session;
+import org.hibernate.query.Query;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class RepairRepository {
     public boolean repairDetailSaved(RepairDTO repairDTO){
@@ -23,5 +28,18 @@ public class RepairRepository {
         HibernateUtil.executeInTransaction(session -> session.persist(repairEntity));
         return true;
 
+    }
+
+    public List<String> getRepairIdOnTable() {
+        List<String> repairIds = new ArrayList<>();
+        try (Session session = HibernateUtil.getSessionFactory().openSession()){
+            String getIDs = "SELECT r.repairId FROM ManageRepairEntity r ORDER BY r.repairId ASC";
+            Query<String> query = session.createQuery(getIDs, String.class);
+            repairIds = query.list();
+
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        return repairIds;
     }
 }

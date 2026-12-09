@@ -54,4 +54,9 @@ public class SparePartsServiceimpl implements SparePartsService {
         repository.deleteSparePartsById(id);
         return false;
     }
+
+    @Override
+    public List<String> getAllPartsName() {
+        return repository.getAllSparePartsOnTable();
+    }
 }

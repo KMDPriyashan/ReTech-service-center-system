@@ -9,6 +9,7 @@ import org.hibernate.Transaction;
 import org.hibernate.query.Query;
 
 import java.awt.*;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -96,5 +97,18 @@ public class SparePartsRepository {
             e.printStackTrace();
             return false;
         }
+    }
+
+    public List<String> getAllSparePartsOnTable() {
+        List<String> spareParts = new ArrayList<>();
+        try (Session session = HibernateUtil.getSessionFactory().openSession()){
+            String getNames = "SELECT s.partName FROM SparePartsEntity s ORDER BY s.partName ASC";
+            Query<String> query = session.createQuery(getNames, String.class);
+            spareParts = query.list();
+
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        return spareParts;
     }
 }
