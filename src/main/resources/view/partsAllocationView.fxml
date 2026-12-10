@@ -161,7 +161,7 @@
                                                         <VBox spacing="4.0" HBox.hgrow="ALWAYS">
                                                             <children>
                                                                 <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #334155;" text="Repair Job" />
-                                                                <ComboBox fx:id="cmbRepairId" maxWidth="1.7976931348623157E308" onAction="#handleRepairSelect" prefHeight="36.0" promptText="Select Repair ID" style="-fx-background-color: #ffffff; -fx-border-color: #cbd5e1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-font-size: 12px;" />
+                                                                <ComboBox fx:id="cmbRepairId" maxWidth="1.7976931348623157E308"  prefHeight="36.0" promptText="Select Repair ID" style="-fx-background-color: #ffffff; -fx-border-color: #cbd5e1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-font-size: 12px;" />
                                                             </children>
                                                         </VBox>
                                                     </children>
@@ -179,7 +179,7 @@
                                                 <VBox spacing="4.0">
                                                     <children>
                                                         <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #334155;" text="Spare Part" />
-                                                        <ComboBox fx:id="cmbSparePart" maxWidth="1.7976931348623157E308" onAction="#handlePartSelect" prefHeight="36.0" promptText="Select spare part" style="-fx-background-color: #ffffff; -fx-border-color: #cbd5e1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-font-size: 12px;" />
+                                                        <ComboBox fx:id="cmbSparePart" maxWidth="1.7976931348623157E308"  prefHeight="36.0" promptText="Select spare part" style="-fx-background-color: #ffffff; -fx-border-color: #cbd5e1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-font-size: 12px;" />
                                                     </children>
                                                 </VBox>
 
