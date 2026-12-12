@@ -96,7 +96,7 @@ public class CustomerViewController {
     }
 
     public void handleNavInvoices(ActionEvent actionEvent) {
-        //TODO
+        SceneManager.switchPage("/view/invoiceAndPayment.fxml");
     }
 
     public void handleNavHistory(ActionEvent actionEvent) {
