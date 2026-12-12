@@ -147,7 +147,7 @@ public class partsAllocationController {
     }
 
     public void handleNavInvoices(ActionEvent actionEvent) {
-        //TODO
+        SceneManager.switchPage("/view/invoiceAndPayment.fxml");
     }
 
     public void handleNavHistory(ActionEvent actionEvent) {
@@ -190,15 +190,64 @@ public class partsAllocationController {
     }
 
     public void handleClearForm(ActionEvent actionEvent) {
+        txtAllocationId.clear();
+
+        cmbRepairId.getSelectionModel().clearSelection();
+        cmbRepairId.setValue(null);
+
+        txtRepairSummary.clear();
+
+        cmbSparePart.getSelectionModel().clearSelection();
+        cmbSparePart.setValue(null);
+
+        txtAvailableStock.clear();
+        txtUnitPrice.clear();
+        txtAllocateQty.clear();
+        txtLineTotal.clear();
+        txtNotes.clear();
+        txtAllocationId.requestFocus();
+    }
+
+    private void applyFilters() {
+        if (filteredRepairId == null) {
+            return;
+        }
+
+        String selectedCategory = cmbFilterRepair.getValue().toString();
+        String keyword = txtSearch.getText() == null ? "" : txtSearch.getText().trim().toLowerCase();
+
+        filteredRepairId.setPredicate(part -> {
+            if (part == null) {
+                return false;
+            }
+
+            boolean matchCategory = selectedCategory == null
+                    || selectedCategory.isBlank()
+                    || "All Categories".equalsIgnoreCase(selectedCategory)
+                    || (part.getCustomerName() != null && part.getCustomerName().equalsIgnoreCase(selectedCategory));
+
+            boolean matchKeyword = keyword.isEmpty()
+                    || (part.getDevice() != null && part.getDevice().toLowerCase().contains(keyword))
+                    || (part.getRepairStatus() != null && part.getRepairStatus().toLowerCase().contains(keyword));
+
+            return matchCategory && matchKeyword;
+        });
     }
 
     public void handleRemoveAllocation(ActionEvent actionEvent) {
+        boolean allocationDeleted = service.deleteAllocation(txtAllocationId.getText());
+        if (allocationDeleted){
+            AlertUtil.showInfo("Parts allocation deleted Successful", "Do You Want to continue it, " + txtAllocationId.getText() + "!");
+            SceneManager.switchPage("/view/spareParts.fxml");
+        }
     }
 
     public void handleFilterAllocations(ActionEvent actionEvent) {
+        applyFilters();
     }
 
     public void handleSearchAllocations(KeyEvent keyEvent) {
+        applyFilters();
     }
 
     public void handleResetFilter(ActionEvent actionEvent) {
