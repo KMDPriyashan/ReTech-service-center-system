@@ -40,4 +40,9 @@ public class partAllocatedServiceimpl implements partAllocatedService {
         return allocationDTOList;
 
     }
+
+    @Override
+    public boolean deleteAllocation(String id) {
+        return repository.deleteAllocationOnTable(id);
+    }
 }

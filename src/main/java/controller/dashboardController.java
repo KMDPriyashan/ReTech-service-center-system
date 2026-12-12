@@ -29,6 +29,7 @@ public class dashboardController {
     }
 
     public void handleNavInvoicesOnAction(ActionEvent actionEvent) {
+        SceneManager.switchPage("/view/invoiceAndPayment.fxml");
     }
 
     public void handleNavHistoryOnAction(ActionEvent actionEvent) {

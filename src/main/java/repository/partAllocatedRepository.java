@@ -57,4 +57,32 @@ public class partAllocatedRepository {
             return Collections.emptyList();
         }
     }
+
+    public boolean deleteAllocationOnTable(String id) {
+        if (id == null || id.trim().isEmpty()) {
+            return false;
+        }
+        Transaction transaction = null;
+
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            transaction = session.beginTransaction();
+
+            PartAllocationEntity partAllocation = session.find(PartAllocationEntity.class, id);
+
+            if (partAllocation == null) {
+                return false;
+            }
+
+            session.remove(partAllocation);
+            transaction.commit();
+            return true;
+
+        } catch (Exception e) {
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+            e.printStackTrace();
+            return false;
+        }
+    }
 }
