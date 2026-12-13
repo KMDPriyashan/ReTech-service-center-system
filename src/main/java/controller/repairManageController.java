@@ -150,7 +150,7 @@ public class repairManageController {
     }
 
     public void handleNavHistory(ActionEvent actionEvent) {
-        //TODO
+        SceneManager.switchPage("/view/repairHistory.fxml");
     }
 
     public void handleNavReports(ActionEvent actionEvent) {

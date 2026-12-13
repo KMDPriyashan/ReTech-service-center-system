@@ -33,6 +33,7 @@ public class dashboardController {
     }
 
     public void handleNavHistoryOnAction(ActionEvent actionEvent) {
+        SceneManager.switchPage("/view/repairHistory.fxml");
     }
 
     public void handleNavReportsOnAction(ActionEvent actionEvent) {

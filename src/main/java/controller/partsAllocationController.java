@@ -151,7 +151,7 @@ public class partsAllocationController {
     }
 
     public void handleNavHistory(ActionEvent actionEvent) {
-        //TODO
+        SceneManager.switchPage("/view/repairHistory.fxml");
     }
 
     public void handleNavReports(ActionEvent actionEvent) {
