@@ -397,7 +397,7 @@ public class invoiceAndPaymentController {
     }
 
     public void handleNavHistory(ActionEvent actionEvent) {
-        // TODO: Add history FXML navigation
+        SceneManager.switchPage("/view/repairHistory.fxml");
     }
 
     public void handleNavReports(ActionEvent actionEvent) {
