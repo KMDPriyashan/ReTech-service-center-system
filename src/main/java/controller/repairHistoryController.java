@@ -215,7 +215,7 @@ public class repairHistoryController {
     }
 
     public void handleNavReports(ActionEvent actionEvent) {
-        // TODO: Add reports FXML navigation
+        SceneManager.switchPage("/view/reportAndAnalytics.fxml");
     }
 
     public void handleLogout(ActionEvent actionEvent) {

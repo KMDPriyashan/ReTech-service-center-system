@@ -23,7 +23,8 @@ public class HibernateUtil {
                     .addAnnotatedClass(SparePartsEntity.class)
                     .addAnnotatedClass(PartAllocationEntity.class)
                     .addAnnotatedClass(InvoiceEntity.class)
-                    .addAnnotatedClass(RepairHistoryEntity.class);
+                    .addAnnotatedClass(RepairHistoryEntity.class)
+                    .addAnnotatedClass(ReportSnapshotEntity.class);
 
             sessionFactory = configuration.buildSessionFactory();
 
