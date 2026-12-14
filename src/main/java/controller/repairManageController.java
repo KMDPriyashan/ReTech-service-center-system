@@ -154,7 +154,7 @@ public class repairManageController {
     }
 
     public void handleNavReports(ActionEvent actionEvent) {
-        //TODO
+        SceneManager.switchPage("/view/reportAndAnalytics.fxml");
     }
 
     public void handleUpdateRepair(ActionEvent actionEvent) {
