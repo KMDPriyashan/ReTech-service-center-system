@@ -155,8 +155,9 @@ public class partsAllocationController {
     }
 
     public void handleNavReports(ActionEvent actionEvent) {
-        //TODO
+        SceneManager.switchPage("/view/reportAndAnalytics.fxml");
     }
+
     public void handleLogout(ActionEvent actionEvent) {
         if (AlertUtil.showConfirmation("Logout", "Are you sure you want to logout?")) {
             SceneManager.switchPage("/view/LoginView.fxml");
