@@ -1,143 +1,102 @@
+<div align="center">
+
 # ReTech Service Center — POS & Repair Suite
 
-A full-stack desktop management application built with **JavaFX**, **FXML**, **Hibernate / JPA**, and **MySQL** for managing repair service center operations—from customer registration and device intake to spare parts stock, repair history, invoicing, and analytics reporting.
+**Desktop Point-of-Sale, Device Intake, Spare Parts Inventory, Invoicing & Analytics Application**
+
+![Java](https://img.shields.io/badge/Java-17%2F21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![JavaFX](https://img.shields.io/badge/JavaFX-FXML-2B5B84?style=for-the-badge)
+![Hibernate](https://img.shields.io/badge/Hibernate-JPA-59666C?style=for-the-badge&logo=hibernate&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+
+</div>
 
 ---
 
-## Key Features
+## Overview
 
-* **Dashboard & Live KPIs**
-  * Real-time summary cards for Total Customers, Active Repairs, Ready for Collection, Low Stock Alerts, and Collected Revenue.
-  * Repair status breakdown counts (`Received`, `Diagnosing`, `In Progress`, `Completed` / `Ready`, `Delivered`, `Cancelled`).
-  * Quick-view tables for **Low Stock Spare Parts** and **Recent Repairs**.
-* **Customer & User Management**
-  * Role-based user registration (`Admin`, `Technician`, `Receptionist`) with validation and clear/reset workflows.
-  * Customer directory lookup integrated directly into device intake dropdowns.
-* **Device Intake & Repair Tracking**
-  * Register incoming devices with repair ID, customer selection, device type, brand, model, serial number, dates, assigned technician, estimated charge, and technician notes.
-  * Row selection support to load existing repair records back into the form and keep table data synchronized across tab navigation.
-* **Spare Parts & Allocation**
-  * Track spare parts inventory (`partCode`, `part_name`, `category`, `compatible_model`, `quantity`, `reorder_level`, `supplier`, `unit_price`) and monitor low-stock thresholds.
-* **Invoices & Payments**
-  * Track repair billing, net totals, collected payments, pending balances, payment methods, and payment statuses.
-* **Repair History**
-  * Historical view of completed, delivered, and ongoing repairs with status and date filtering.
-* **Reports & Analytics**
-  * Generate breakdowns across **Saved Snapshots**, **Revenue & Payment Summary**, **Repair History Summary**, and **Spare Parts Usage**.
-  * Filter by report type, date range (`From Date` – `To Date`), and status.
-  * Save report snapshots to the database and export current report rows to **CSV** (`retech-report.csv`).
+**ReTech Service Center — POS & Repair Suite** is a JavaFX and Hibernate/JPA desktop application built for managing electronics repair center workflows—from customer onboarding and device intake to spare parts allocation, billing, repair history, and analytics reporting.
+
+* **Layered Architecture:** Organized across Controllers, DTOs, Entities, Services, Repositories, and Utilities.
+* **Reliable UI State:** Uses persistent `ObservableList` collections with `Platform.runLater(...)` so tables and filters remain responsive across view transitions.
+* **Operational Visibility:** Provides live dashboard KPIs, low-stock reorder alerts, invoice balance calculations, snapshot saving, and CSV report exports.
 
 ---
 
-## Tech Stack
+## Demo Login & Creating a New Account
 
-| Layer | Technologies |
+### Demo Credentials (Fictional Seed Data)
+
+Use the fictional test account below after loading the SQL seed script:
+
+| Field | Value |
 | :--- | :--- |
-| **UI & Presentation** | JavaFX, FXML, SceneBuilder-compatible layouts, `TableView`, `ComboBox`, `DatePicker` |
-| **Business Logic** | Java (OOP, DTOs, Service & ServiceImpl layer, `AlertUtil`, `SceneManager`) |
-| **Persistence** | Hibernate ORM / JPA (`SessionFactory`, HQL queries), MySQL |
-| **Build & Environment** | Java (JDK 17 / 21), Maven / IntelliJ IDEA, Windows / PowerShell |
+| **Username** | `admin` |
+| **Password** | `1234` |
+| **Role** | `Admin` |
+
+### Creating a New Account via the App
+
+1. Open the application to the **Login** screen (`LoginView.fxml`).
+2. Click **Sign Up** to open the registration screen.
+3. Fill in **Full Name**, **Username**, **Email**, **Password**, and select a **Role** (`Admin`, `Technician`, or `Receptionist`).
+4. Submit the form to create a new account in the `users` table, then return to the **Login** screen to sign in.
 
 ---
 
-## Project Architecture
+## Setup Instructions
+
+### 1. Prerequisites
+
+* **Java JDK** (17 or 21) and **JavaFX SDK** configured in your IDE (e.g., IntelliJ IDEA)
+* **MySQL Server** running locally or on a reachable host
+* **Maven** (if managed via `pom.xml`)
+
+### 2. Database Setup
+
+1. Create the `retech_service_center_db` database and execute the project's SQL schema and fictional seed script in MySQL Workbench or the MySQL CLI:
+
+   ```sql
+   CREATE DATABASE IF NOT EXISTS retech_service_center_db
+       CHARACTER SET utf8mb4
+       COLLATE utf8mb4_unicode_ci;
+   USE retech_service_center_db;
+   ```
+
+2. Run the full schema and seed SQL script so all tables (`users`, `customer`, `repair`, `manage_repair`, `spare_parts`, `part_allocation`, `invoice_payment`, `repair_history`, `report_snapshots`) and sample records are populated.
+
+### 3. Configure Database Connection
+
+Update your Hibernate configuration (`hibernate.cfg.xml` or `HibernateUtil`) with the local MySQL credentials:
+
+```xml
+<property name="hibernate.connection.url">jdbc:mysql://localhost:3306/retech_service_center_db?createDatabaseIfNotExist=true&amp;useSSL=false&amp;serverTimezone=UTC</property>
+<property name="hibernate.connection.username">root</property>
+<property name="hibernate.connection.password">YOUR_MYSQL_PASSWORD</property>
+```
+
+### 4. Run the Application
+
+1. Open the project in your IDE and verify **JavaFX VM options** (e.g., `--module-path /path/to/javafx-sdk/lib --add-modules javafx.controls,javafx.fxml`) if required by your setup.
+2. Run the main application class.
+3. Log in with `admin` / `1234` (or register a new test account) and explore the modules.
+
+---
+
+## Project Structure
 
 ```text
-src/
-├── controller/          # JavaFX FXML controllers (Dashboard, Device Intake, Reports, SignUp, etc.)
-├── DTO/                 # Data Transfer Objects (RepairDTO, ReportBreakdownDTO, userDTO, etc.)
-├── entity/              # JPA/Hibernate entities (CustomerEntity, InvoiceEntity, RepairHistoryEntity, ReportSnapshotEntity, etc.)
-├── repository/          # Data access & HQL query logic (ReportRepository, etc.)
-├── service/             # Service interfaces & implementations
-├── util/                # Utilities (HibernateUtil, AlertUtil, SceneManager)
-└── resources/
-    └── view/            # FXML views (dashboard.fxml, deviceIntakeView.fxml, reportAndAnalyticsView.fxml, etc.)
+├── controller/          # JavaFX UI controllers
+├── DTO/                 # Data Transfer Objects
+├── entity/              # JPA / Hibernate entity classes
+├── repository/          # Database / HQL queries
+├── service/             # Business logic interfaces & implementations
+├── util/                # HibernateUtil, SceneManager, AlertUtil
+└── resources/view/      # FXML layout files
 ```
 
 ---
 
-## Database Setup (MySQL)
+## Disclaimer
 
-1. Create and select your database in MySQL:
-
-   ```sql
-   CREATE DATABASE IF NOT EXISTS retech_service_db;
-   USE retech_service_db;
-   ```
-
-2. Verify your Hibernate configuration (`hibernate.cfg.xml` / `HibernateUtil`) points to the right JDBC URL, username, password, and annotated entity classes.
-
-3. Optional sample seed data for testing:
-
-   * **`invoice_payment` sample rows:**
-
-     ```sql
-     INSERT INTO invoice_payment (
-         invoice_id, repair_id, customer_device, parts_total, service_fee,
-         discount, net_total, paid_amount, balance_amount, payment_method,
-         payment_status, notes
-     ) VALUES
-     ('INV-0001', 'REP-0001', 'Kasun Perera - HP Pavilion 15', 14500.00, 4500.00, 500.00, 18500.00, 18500.00, 0.00, 'Cash', 'Paid', 'Screen replacement completed and paid in full.'),
-     ('INV-0002', 'REP-0002', 'Nimali Fernando - Dell Latitude 5420', 19000.00, 6000.00, 1000.00, 24000.00, 15000.00, 9000.00, 'Card (Visa / Master)', 'Partially Paid', 'Battery and keyboard serviced; balance due on pickup.'),
-     ('INV-0003', 'REP-0003', 'Tharindu Silva - MacBook Air M1', 26500.00, 7500.00, 1500.00, 32500.00, 0.00, 32500.00, 'Bank Transfer', 'Pending', 'Logic board diagnostic and power IC repair.'),
-     ('INV-0004', 'REP-0004', 'Dilani Jayawardena - Lenovo IdeaPad 3', 8500.00, 4000.00, 500.00, 12000.00, 12000.00, 0.00, 'Cash', 'Paid', 'SSD upgrade and OS clean install.'),
-     ('INV-0005', 'REP-0005', 'Chamara Wickramasinghe - Asus VivoBook', 12000.00, 4500.00, 500.00, 16000.00, 10000.00, 6000.00, 'QR / LankaPay', 'Partially Paid', 'Charging port replaced; remaining balance pending.');
-     ```
-
-   * **`repair` sample rows:**
-
-     ```sql
-     INSERT INTO repair (
-         repairId, ServiceCharge, assignedTechnician, brand, customerId,
-         deviceType, estimatedCompletionDate, model, receivedDate,
-         serialNumber, technicianNotes
-     ) VALUES
-     ('REP-0001', 4500.00, 'Lahiru Silva', 'HP', 'CUST-0001', 'Laptop', '2026-12-03', 'Pavilion 15', '2026-12-01', 'SN-HP-1001', 'Replaced cracked LCD panel and verified display output.'),
-     ('REP-0002', 6000.00, 'Kavindu Rajapaksha', 'Dell', 'CUST-0002', 'Laptop', '2026-12-06', 'Latitude 5420', '2026-12-03', 'SN-DL-1002', 'Battery installed; running charging cycle and keyboard test.'),
-     ('REP-0003', 7500.00, 'Lahiru Silva', 'Apple', 'CUST-0003', 'Laptop', '2026-12-10', 'MacBook Air M1', '2026-12-06', 'SN-AP-1003', 'Awaiting spare IC approval for logic board repair.'),
-     ('REP-0004', 4000.00, 'Sahan Madushanka', 'Lenovo', 'CUST-0004', 'Laptop', '2026-12-11', 'IdeaPad 3', '2026-12-09', 'SN-LN-1004', 'Upgraded storage, cloned OS, and handed over to customer.'),
-     ('REP-0005', 4500.00, 'Kavindu Rajapaksha', 'Asus', 'CUST-0005', 'Laptop', '2026-12-15', 'VivoBook', '2026-12-12', 'SN-AS-1005', 'Replaced loose charging port; steady 19V input confirmed.');
-     ```
-
-   * **`repair_history` sample rows:**
-
-     ```sql
-     INSERT INTO repair_history (
-         repair_id, customer_name, device_model, technician, status,
-         completed_date, parts_used, total_cost, payment_summary, service_notes
-     ) VALUES
-     ('REP-0001', 'Kasun Perera', 'HP Pavilion 15', 'Lahiru Silva', 'Completed', '2026-12-03', '15.6 FHD IPS Display', 18500.00, 'Paid (INV-0001 - Cash)', 'Replaced cracked LCD panel and verified display output.'),
-     ('REP-0002', 'Nimali Fernando', 'Dell Latitude 5420', 'Kavindu Rajapaksha', 'Delivered', '2026-12-06', 'OEM 4-Cell Battery, Backlit Keyboard', 24000.00, 'Partially Paid (INV-0002 - Card)', 'Battery installed; keyboard tested and device handed over.'),
-     ('REP-0003', 'Tharindu Silva', 'MacBook Air M1', 'Lahiru Silva', 'In Progress', '2026-12-10', 'USB-C Power Controller IC', 32500.00, 'Pending (INV-0003 - Bank Transfer)', 'Power IC replaced; running stability diagnostics.'),
-     ('REP-0004', 'Dilani Jayawardena', 'Lenovo IdeaPad 3', 'Sahan Madushanka', 'Delivered', '2026-12-11', '512GB NVMe SSD', 12000.00, 'Paid (INV-0004 - Cash)', 'Upgraded storage, cloned OS, and handed over to customer.'),
-     ('REP-0005', 'Chamara Wickramasinghe', 'Asus VivoBook', 'Kavindu Rajapaksha', 'Completed', '2026-12-14', 'DC Charging Jack Assembly', 16000.00, 'Partially Paid (INV-0005 - QR / LankaPay)', 'Replaced loose charging port; steady 19V input confirmed.');
-     ```
-
-   * **`spare_parts` sample rows:**
-
-     ```sql
-     INSERT INTO spare_parts (
-         category, partCode, compatible_model, part_name,
-         quantity, reorder_level, supplier, unit_price
-     ) VALUES
-     ('Display', 'PRT-0001', 'HP Pavilion 15', '15.6 FHD IPS Display Panel', 12, 4, 'Lanka Tech Wholesale', 14500.00),
-     ('Battery', 'PRT-0002', 'Dell Latitude 5420', 'OEM 4-Cell Li-Ion Battery', 8, 3, 'Apex Parts Distribution', 9500.00),
-     ('Motherboard IC', 'PRT-0003', 'MacBook Air M1', 'USB-C Power Controller IC', 3, 5, 'Silicon Components LK', 6800.00),
-     ('Storage', 'PRT-0004', 'Lenovo IdeaPad 3', '512GB NVMe M.2 PCIe SSD', 20, 5, 'Metro IT Supply', 11500.00),
-     ('Charging Port', 'PRT-0005', 'Asus VivoBook', 'DC Charging Jack Assembly', 2, 4, 'Lanka Tech Wholesale', 3200.00);
-     ```
-
----
-
-## Running the Application
-
-1. Open the project in your IDE (such as IntelliJ IDEA) and ensure MySQL Server is running.
-2. Confirm JavaFX SDK / module arguments (if not bundled automatically) are configured on your run configuration.
-3. Run your main application entry point and navigate across modules via the sidebar.
-
----
-
-## Notes for Development
-
-* HQL queries reference **entity field names** (e.g., `c.customerId`, `c.fullName`) rather than raw database column names (`customer_id`, `fullname`).
-* Persistent `ObservableList` collections paired with `Platform.runLater(...)` keep table rows and dashboard/report states smooth when switching between views.
+All sample users, customers, devices, parts, invoices, and test records in this repository and its SQL seed data are **fictional test data** created strictly for development, demonstration, and evaluation purposes.
