@@ -104,7 +104,7 @@ public class CustomerViewController {
     }
 
     public void handleNavReports(ActionEvent actionEvent) {
-        //TODO
+        SceneManager.switchPage("/view/reportAndAnalytics.fxml");
     }
 
     public void handleLogout(ActionEvent actionEvent) {
