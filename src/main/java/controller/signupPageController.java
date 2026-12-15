@@ -1,7 +1,9 @@
 package controller;
 
 import DTO.userDTO;
+import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
@@ -12,14 +14,29 @@ import util.AlertUtil;
 
 public class signupPageController {
 
-    public TextField txtFullName;
-    public ComboBox cmbRole;
-    public TextField txtUsername;
-    public TextField txtEmail;
-    public PasswordField txtPassword;
+    @FXML public TextField txtFullName;
+    @FXML public ComboBox<String> cmbRole;
+    @FXML public TextField txtUsername;
+    @FXML public TextField txtEmail;
+    @FXML public PasswordField txtPassword;
 
-    signupService service = new signupServiceimpl();
+    private final signupService service = new signupServiceimpl();
 
+    @FXML
+    public void initialize() {
+        setupRoleComboBox();
+    }
+
+    private void setupRoleComboBox() {
+        if (cmbRole != null) {
+            cmbRole.setItems(FXCollections.observableArrayList(
+                    "Admin",
+                    "Technician",
+                    "Receptionist"
+            ));
+            cmbRole.setValue("Technician");
+        }
+    }
 
     public void btnHandleClearOnAction(ActionEvent actionEvent) {
         txtUsername.clear();
@@ -27,25 +44,39 @@ public class signupPageController {
         txtEmail.clear();
         txtPassword.clear();
 
+        if (cmbRole != null) {
+            cmbRole.setValue("Technician");
+        }
+
         txtFullName.requestFocus();
     }
 
     public void btnHandleSignUpOnAction(ActionEvent actionEvent) {
-        userDTO userDTO = new userDTO();
+        String selectedRole = (cmbRole != null && cmbRole.getValue() != null)
+                ? cmbRole.getValue().trim()
+                : "";
 
-        userDTO.setUsername(txtUsername.getText());
-        userDTO.setRole(cmbRole.getValue().toString());
-        userDTO.setFullName(txtFullName.getText());
+        if (selectedRole.isEmpty()) {
+            AlertUtil.showWarning("Validation", "Please select a user role.");
+            return;
+        }
+
+        userDTO userDTO = new userDTO();
+        userDTO.setUsername(txtUsername.getText() != null ? txtUsername.getText().trim() : "");
+        userDTO.setRole(selectedRole);
+        userDTO.setFullName(txtFullName.getText() != null ? txtFullName.getText().trim() : "");
         userDTO.setpassword(txtPassword.getText());
         userDTO.setActive(false);
 
         boolean signupedAuthentication = service.signupAuthentication(userDTO);
-        AlertUtil.showConfirmation(
-                "Registration Successful",
-                "Account created successfully! Do you want to go to the Login page now?"
-        );
-        if (signupedAuthentication){
+        if (signupedAuthentication) {
+            AlertUtil.showConfirmation(
+                    "Registration Successful",
+                    "Account created successfully! Do you want to go to the Login page now?"
+            );
             SceneManager.switchPage("/view/LoginView.fxml");
+        } else {
+            AlertUtil.showError("Registration Failed", "Could not create account. Please try again.");
         }
     }
 
